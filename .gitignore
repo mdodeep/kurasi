@@ -1,0 +1,148 @@
+# ============================================================
+# Kurasi repository: local files and generated artifacts
+# Keep the source skills, references, examples, and documentation.
+# ============================================================
+
+# --- Environment files and secrets ---
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.*.sample
+*.local
+*.secret
+*.secrets
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa_*
+id_ed25519
+id_ed25519_*
+
+# --- Operating system ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# --- Editors and IDEs (personal workspace settings) ---
+.vscode/
+.idea/
+.fleet/
+*.swp
+*.swo
+*~
+
+# --- Git and patch leftovers ---
+*.orig
+*.rej
+*.patch.tmp
+
+# --- Logs and temporary files ---
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# --- Python runtime, cache, and virtual environments ---
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+.python-version.local
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.tox/
+.nox/
+.hypothesis/
+.phpunit.cache/
+.phpunit.result.cache
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+pytestdebug.log
+*.egg-info/
+
+# --- Node.js package caches and dependencies ---
+node_modules/
+.npm/
+.pnpm-store/
+.cache/
+.eslintcache
+.stylelintcache
+.prettier-cache/
+.npmrc.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.tsbuildinfo
+
+# --- Frontend framework and bundler output ---
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+.angular/
+.vite/
+.parcel-cache/
+.turbo/
+.vercel/
+.netlify/
+storybook-static/
+dist/
+build/
+out/
+
+# --- Test and coverage output (generated, not test source) ---
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+playwright/.auth/
+cypress/videos/
+cypress/screenshots/
+
+# --- Generated experiment output ---
+# The prompts and scenario documentation remain tracked. Only generated runs
+# and their local evidence are excluded.
+/kategori/
+/test-output/
+/test-outputs/
+/experiment-output/
+/experiment-outputs/
+/generated-reports/
+
+# --- Local browser and automation state ---
+.artifacts/
+/artifacts/
+/browser-profile/
+/browser-data/
+
+# --- Local package/build output from other ecosystems ---
+/vendor/
+target/
+
+# --- OS/application crash dumps ---
+core
+core.*
+*.stackdump
