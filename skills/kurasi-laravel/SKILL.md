@@ -1,6 +1,6 @@
 ---
 name: kurasi-laravel
-description: "Laravel application engineering skill for structuring, building, reviewing, refactoring, securing, testing, optimizing, and maintaining Laravel applications. Use when the target project is Laravel, especially for maintainable production applications, APIs, databases, workflows, authorization, queues, and deployment."
+description: "Laravel application engineering skill for structuring, building, reviewing, refactoring, securing, testing, optimizing, and maintaining Laravel applications. Covers production backend engineering and a Tailwind-first preference for new Laravel frontends, while respecting existing stacks."
 allowed-tools: Read Write Edit Glob Grep Bash
 license: MIT
 metadata:
@@ -1049,6 +1049,8 @@ A Laravel application may use Blade, Livewire, Inertia, Vue, React, or another f
 - Preserve frontend accessibility and responsive behavior.
 
 For visual work in a Laravel project, load `kurasi-ui`, and load `kurasi-layoutmobile` and `kurasi-human` when responsive or accessibility concerns are in scope. The Laravel skill does not define a visual theme or replace those skills.
+
+For a new Laravel frontend with no established CSS framework, prefer Tailwind CSS over Bootstrap. Inspect the existing frontend before changing dependencies; never migrate an established project silently. Read `references/laravel-tailwind-frontend.md` for version verification, Laravel/Vite setup, compatible component choices, and the Tailwind-first decision process.
 ### 16.1 Backend contracts for responsive UI feedback and micro-interactions
 
 Laravel behavior often determines what the frontend can truthfully communicate. Define response and state contracts so the UI can distinguish pending, completed, rejected, unavailable, and retryable operations.
@@ -1079,6 +1081,14 @@ Laravel's backend conventions do not determine the visual quality of the fronten
 - Verify UI changes in the rendered application. A successful `php artisan test`, Vite build, or Laravel route check does not prove visual quality.
 
 For a complex SIM, financial system, ERP, or multi-module application, maintain a consistent application shell and component language while allowing each module's screen composition to fit its actual task. Consistency must not become a universal grid of identical cards.
+
+### 16.3 Laravel frontend preference: Tailwind first
+
+For a greenfield Laravel UI or an application with no established styling system, make Tailwind CSS the preferred styling foundation. At implementation time, verify the latest stable Tailwind version and its compatibility with the installed Laravel, Node, Vite, and frontend stack. For Laravel + Vite, prefer the current official `@tailwindcss/vite` integration when compatible. Do not default to Bootstrap for new Laravel UI work merely from habit.
+
+This preference does not authorize an unrequested migration. If the project already uses Bootstrap, Tailwind v3, or another coherent design system, preserve it for local changes unless the user requests a migration or a concrete technical/design constraint justifies one. Do not load two competing global CSS systems without a migration plan.
+
+Tailwind utilities are not the design itself. Build a product-specific application shell, page compositions, typography, tokens, component variants, data states, micro-interactions, and responsive behavior according to `kurasi-ui`. If the project is a dashboard, ERP, SIM, or multi-module portal, meet the dashboard quality floor in the shared UI reference.
 
 ## 17. File processing and data workflows
 

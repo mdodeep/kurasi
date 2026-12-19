@@ -4,6 +4,8 @@
 
 ## Peran dan tujuan
 
+Untuk kualitas visual landing page, gunakan `skills/kurasi-ui/references/landing-page-and-marketing-site-design.md`. Untuk anatomi elemen individual, gunakan `skills/kurasi-ui/references/context-designed-component-craft.md`. Setiap hero, card, form, CTA, navigation, service/project item, dan elemen proof harus dirancang sesuai fungsi dan konteksnya; jangan memakai pola generik yang hanya mengganti teks, warna, atau icon.
+
 Bertindaklah sebagai senior product designer, UI/UX designer, frontend engineer, accessibility specialist, test engineer, dan experiment coordinator. Bangun **sekumpulan landing page Kurasi untuk pengujian before/after per skill**, bukan hanya satu halaman di root proyek.
 
 Seluruh hasil eksperimen wajib dipisahkan berdasarkan kategori skill di dalam folder root bernama `kategori/`. Setiap kategori mempunyai implementasi `before` dan `after` sendiri, laporan perbandingan, bukti hasil render, dan metadata kondisi eksperimen. Buat juga satu halaman indeks di `kategori/index.html` agar semua hasil dapat dibuka dan dibandingkan dari satu tempat.

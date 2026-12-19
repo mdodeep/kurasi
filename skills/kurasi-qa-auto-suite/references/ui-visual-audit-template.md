@@ -35,6 +35,53 @@
 | Responsive behavior | [criterion] | [observation] | NOT INSPECTED | [artifact] |
 | Affordance and feedback | [criterion] | [observation] | NOT INSPECTED | [artifact] |
 
+## Dashboard / enterprise shell review (complete when applicable)
+
+| Area | Expected criterion | Observed result | Status | Evidence / viewport |
+|---|---|---|---|---|
+| Application shell | Navigation groups, active state, role/scope, and global utilities are coherent | [observation] | NOT INSPECTED | [artifact] |
+| Page context | Title, breadcrumb, scope/period, filters, and primary actions are correctly related | [observation] | NOT INSPECTED | [artifact] |
+| First-viewport composition | Main decision/task is prominent; no oversized low-information panel | [observation] | NOT INSPECTED | [artifact] |
+| Content density | Space supports scanning and decisions without clutter or unexplained emptiness | [observation] | NOT INSPECTED | [artifact] |
+| Module anatomy | Metrics, charts, tables, queues, and module links use role-appropriate structures | [observation] | NOT INSPECTED | [artifact] |
+| Data integrity | Metrics/charts are real or explicitly demo; empty/unavailable states are truthful | [observation] | NOT INSPECTED | [artifact] |
+| Visual finish | Typography, brand language, surfaces, controls, and detail reach the requested craft bar | [observation] | NOT INSPECTED | [artifact] |
+| Responsive shell | Desktop navigation, page controls, charts, and tables re-compose intentionally | [observation] | NOT INSPECTED | [artifact] |
+
+For a polished/custom dashboard request, also complete the 1–5 scorecard in
+`skills/kurasi-ui/references/dashboard-and-enterprise-application-design.md`.
+Scores require rendered evidence and human review; do not infer them from DOM
+inspection or a successful build.
+
+## Landing-page / marketing-site review (complete when applicable)
+
+| Area | Expected criterion | Observed result | Status | Evidence / viewport |
+|---|---|---|---|---|
+| Positioning and hero | Clear audience/value proposition, authored hero concept, appropriate media, and primary action | [observation] | NOT INSPECTED | [artifact] |
+| Narrative and section rhythm | Each section supports the visitor journey; composition is not repetitive | [observation] | NOT INSPECTED | [artifact] |
+| Proof and assets | Claims, testimonials, statistics, logos, and imagery are authentic or explicitly labeled | [observation] | NOT INSPECTED | [artifact] |
+| Component craft | Feature, service, portfolio, pricing, form, CTA, and navigation anatomy fits its purpose | [observation] | NOT INSPECTED | [artifact] |
+| Conversion and interaction | Destinations, forms, validation, and submission outcomes work truthfully | [observation] | NOT INSPECTED | [artifact] |
+| Full-page finish | Lower sections, navigation, forms, and footer receive the same craft attention as the hero | [observation] | NOT INSPECTED | [artifact] |
+| Responsive art direction | Hero, media, section composition, and forms adapt intentionally across widths | [observation] | NOT INSPECTED | [artifact] |
+
+For a professional/premium landing-page request, also complete the 1–5 scorecard in
+`skills/kurasi-ui/references/landing-page-and-marketing-site-design.md`.
+
+## Context-designed component review (complete for key component families)
+
+| Component family | Purpose/content anatomy | Visual concept / variants | Interaction and states | Responsive behavior | Rendered evidence | Status |
+|---|---|---|---|---|---|---|
+| Card / surface | [purpose] | [concept] | [states] | [behavior] | [artifact] | NOT INSPECTED |
+| Form / field group | [purpose] | [concept] | [states] | [behavior] | [artifact] | NOT INSPECTED |
+| Table / list | [purpose] | [concept] | [states] | [behavior] | [artifact] | NOT INSPECTED |
+| Navigation / actions | [purpose] | [concept] | [states] | [behavior] | [artifact] | NOT INSPECTED |
+| Other specialized elements | [purpose] | [concept] | [states] | [behavior] | [artifact] | NOT INSPECTED |
+
+Use `skills/kurasi-ui/references/context-designed-component-craft.md` for the
+component-level acceptance criteria. A clean DOM or successful build is not
+rendered visual evidence.
+
 ## Element-level findings
 
 | Finding ID | Element ID | Location / selector | Viewport | State | Defect category | Expected | Actual | User impact | Severity | Screenshot / trace | Status |

@@ -163,6 +163,22 @@ Do not force a bottom navigation into every dashboard. Do not hide all navigatio
 - Respect device safe areas with `env(safe-area-inset-top)`, `env(safe-area-inset-bottom)`, and related values when needed.
 - Do not use `position: fixed` as a shortcut for a layout that should flow normally.
 
+### 6.5 Responsive enterprise application shell
+
+For a multi-module dashboard or role-based portal, the mobile layout must preserve the information architecture without copying the desktop shell literally:
+
+- Transform a desktop sidebar into a discoverable drawer or a deliberately reduced primary navigation. Preserve active location, group hierarchy, and the user's role/scope context.
+- Keep the mobile top bar focused on identity, navigation trigger, and the most important global action. Move less frequent utilities into a clearly labeled menu instead of shrinking every desktop control into the header.
+- Put page title, scope/period controls, and primary actions in a stable reading order. Allow actions to wrap or move into a menu without separating them from their context.
+- Prioritize the main operational decision before secondary analytics. Reorder regions only when it supports the user's task; do not blindly preserve desktop DOM order when it produces a poor mobile workflow.
+- Convert large KPI bands into compact two-column summaries or prioritized rows only when each value remains legible with its unit and comparison context.
+- Keep chart labels and legends interpretable. Use a concise summary or an accessible data alternative when a chart cannot fit without becoming unreadable.
+- Keep filters discoverable, applied-filter state visible, and reset/removal actions reachable.
+- Do not turn every module into a full-width mobile card. Use compact navigation rows, grouped lists, accordions, or a purpose-built list/detail pattern where more suitable.
+- At intermediate widths, check for the point where sidebar, toolbar, and content grid compete for space; do not test only one desktop and one phone width.
+
+Mobile enterprise screens must feel intentionally recomposed, not like a desktop dashboard whose identical boxes were stacked vertically.
+
 ## 7. Dashboard and data-heavy interfaces
 
 ### 7.1 Dashboard cards and metrics
@@ -411,7 +427,7 @@ Record which viewports, orientations, states, and interaction paths were actuall
 
 ## 15.6 Preserve visual craft, rhythm, and motion on mobile
 
-Responsive design must preserve the product's visual character. Do not interpret mobile optimization as reducing every page to a white background, one centered column, and a vertical stack of identical cards.
+Responsive design must preserve the product's visual character. Do not interpret mobile optimization as reducing every page to a white background, one centered column, and a vertical stack of identical cards. For public-facing landing and marketing sites, also use `kurasi-ui/references/landing-page-and-marketing-site-design.md`; preserve hero art direction, section narrative, media, and differentiated component anatomy while re-composing for small screens.
 
 - Recompose around the mobile reading order while preserving the important focal point, media, hierarchy, and product identity.
 - Keep meaningful section variation. A hero, comparison, gallery, process, and data section may need different mobile compositions; do not convert all of them into the same card stack.
@@ -441,7 +457,7 @@ Responsive work must preserve the product's visual identity and the design inten
 
 **Mobile rejection test:** if the desktop page is made mobile by stacking every box in the same order, without rethinking hierarchy or interaction, the responsive design is not finished.
 
-Use `kurasi-ui/references/visual-craft-and-component-design.md` for the shared anti-boxification and component-craft standard.
+Use `kurasi-ui/references/visual-craft-and-component-design.md` for the shared anti-boxification and component-craft standard. For dashboards, admin panels, ERP/SIM systems, and data-heavy portals, also apply `kurasi-ui/references/dashboard-and-enterprise-application-design.md`; preserve its application-shell, hierarchy, and density decisions while re-composing for narrow widths.
 
 
 
@@ -460,6 +476,8 @@ Run this checklist alongside the core Delivery Gate and the UI skill checklist. 
 - [ ] Are related items aligned consistently without forcing unrelated content into identical cards or columns?
 - [ ] Does the mobile design remain consistent with the existing product identity and component system?
 - [ ] Does mobile retain meaningful visual hierarchy and section rhythm instead of becoming an undifferentiated stack of cards?
+- [ ] Do key components retain their purpose-specific anatomy on mobile instead of all becoming the same generic rounded rectangle? (R-50)
+- [ ] For landing pages, do hero, media, proof, content sections, and conversion actions have intentional mobile art direction? (R-51)
 - [ ] Are supplied images/video still used appropriately, with mobile-specific crop or fallback rather than being removed without reason?
 - [ ] Is requested motion adapted for touch and smaller screens instead of being disabled by default?
 

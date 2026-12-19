@@ -529,3 +529,28 @@ Before delivery, check the following:
 **Design principle:** improve the experience before decorating the page. Use
 media, layout variation, and visual effects only when they make the product
 easier to understand, trust, or use.
+
+
+## 18. Dashboard and enterprise application quality
+
+For admin panels, ERP/SIM systems, internal portals, management dashboards, and
+data-heavy applications, do not use the generic pattern of a plain header,
+narrow sidebar, and repeated full-width outlined panels as a finished design.
+Design the application shell, navigation hierarchy, global context, page
+heading/actions, first-viewport focal point, information density, and component
+anatomy as one product experience. Use a mixture of open sections, metric
+summaries, tables, charts, queues, and grouped module navigation only when each
+pattern reflects a real task. Do not invent metrics or activity to fill space.
+
+A polished admin reference is a benchmark for finish—not a template to copy.
+Decompose its hierarchy, density, component treatment, and visual rhythm, then
+translate those principles into the target product's identity and real data.
+For the full application-shell patterns, page-type compositions, empty-state
+requirements, responsive guidance, and mandatory visual quality gate, use
+[`skills/kurasi-ui/references/dashboard-and-enterprise-application-design.md`](skills/kurasi-ui/references/dashboard-and-enterprise-application-design.md).
+
+## 19. Professional landing-page and marketing-site quality
+
+Public-facing marketing sites have a different job from operational applications. Build a persuasive visitor narrative with strong positioning, an authored hero composition, authentic media, credible proof, varied but coherent section rhythm, context-designed components, and a clear conversion path. A generic centered headline, one CTA, and repeated feature-card sections are only a starting skeleton. Review the complete page, including navigation, forms, lower sections, and footer. Use [`skills/kurasi-ui/references/landing-page-and-marketing-site-design.md`](skills/kurasi-ui/references/landing-page-and-marketing-site-design.md) and [`skills/kurasi-ui/references/context-designed-component-craft.md`](skills/kurasi-ui/references/context-designed-component-craft.md) for the mandatory quality standards.
+
+A component system must stay coherent without making every card, form, table, button, and navigation element identical. Design each key component around its content, task, visual role, interaction states, and responsive behavior. See the component-craft reference for design briefs and rejection tests. Do not substitute gradients, shadows, badges, or arbitrary animation for original component anatomy.

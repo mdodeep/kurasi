@@ -81,3 +81,14 @@ Include:
   skill names, installation commands, and acceptance criteria.
 - Keep code-comment guidance separate from standalone documentation guidance.
 - Keep QA templates aligned with the current QA Auto Suite and its status model.
+
+## Preparing every Kurasi update for publication
+
+Every repository update must include four publication fields, based on the actual diff:
+
+1. **Summary** — one concise statement of what the update changes.
+2. **Description** — the current GitHub About description for the repository; revise it only when the repository's scope or positioning changes.
+3. **Release Title** — a clear title for the update or release.
+4. **Release Notes** — factual Added / Changed / Fixed / Preserved details, relevant compatibility notes, and verified installation guidance.
+
+Maintain these fields in `GITHUB_METADATA.md` and `RELEASE_DRAFT.md`. Do not claim features, tests, version tags, compatibility, or release publication that have not been verified. Use `Unreleased` when no release version has been assigned. Keep release notes tied to the actual change set; do not turn the full repository feature list into a misleading changelog.

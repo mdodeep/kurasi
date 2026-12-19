@@ -1,6 +1,6 @@
 ---
 name: kurasi
-description: "Kurasi core rules for AI coding agents. Use as the governing filter for planning, building, editing, and reviewing product interfaces."
+description: "Kurasi core quality rules for AI coding agents. Use for planning, building, editing, and reviewing product interfaces, including high-craft admin dashboards and responsive enterprise applications."
 allowed-tools: Read Write Edit Glob Grep
 license: MIT
 metadata:
@@ -23,7 +23,7 @@ For source comments and docblocks, use `kurasi-code-comments`. For standalone te
 
 
 - Load this core skill for every UI task.
-- Load `kurasi-ui` with it for any UI, UX, visual, layout, component, CSS, or front-end implementation task.
+- Load `kurasi-ui` with it for any UI, UX, visual, layout, component, CSS, or front-end implementation task. For substantial dashboards, admin panels, ERP/SIM systems, institutional portals, or data-heavy applications, also read `kurasi-ui/references/dashboard-and-enterprise-application-design.md`. For public-facing landing pages or marketing websites, read `kurasi-ui/references/landing-page-and-marketing-site-design.md`. For substantial component work, read `kurasi-ui/references/context-designed-component-craft.md`.
 - Load `kurasi-human` for accessibility, keyboard/screen-reader behavior, form semantics, contrast, focus management, zoom, reduced motion, and input alternatives. For general product UI work, load it when these concerns are touched or when the rendered interface is being prepared for release.
 - Load `kurasi-layoutmobile` for responsive composition, touch behavior, viewport reflow, and mobile navigation.
 - Load `kurasi-copywriting` when drafting, editing, localizing, or reviewing product copy, UI labels, messages, and marketing text. For technical documentation structure, source verification, and maintenance, use `kurasi-docs-writer`. Load both when a documentation task also needs voice or localization editing. For UI text, coordinate wording with the UI, human-accessibility, and responsive-layout skills when their concerns apply.
@@ -647,6 +647,31 @@ A concise rationale is sufficient. Do not write a lengthy design essay for every
 - If visual rendering or browser inspection is unavailable, report visual craft as `NOT VERIFIED`. Do not infer polish from source code, a successful build, or a component catalog.
 - Do not deliver a substantial visual redesign as complete when the rendered result remains a default framework skin, a superficial shape swap, or a repeated box template. Explain any constraint that prevents the required finish.
 
+### R-49 — Enterprise dashboard craft floor
+
+- For substantial dashboards, admin panels, ERP/SIM systems, management portals, and data-heavy applications, use `kurasi-ui/references/dashboard-and-enterprise-application-design.md` as an additional acceptance standard.
+- The application shell, navigation hierarchy, global context, page heading/actions, information density, content composition, component anatomy, and data/empty states must be designed as one coherent product experience.
+- **Reject as unfinished:** a plain header/sidebar followed by a long stack of visually identical white bordered panels, low-information full-width sections, and a wall of identical module tiles when the brief requests a polished or modern dashboard.
+- A substantial dashboard must meet the reference's minimum visual quality gate using rendered evidence. Functional correctness, readable text, and a consistent green/blue accent do not by themselves meet the bar.
+- Use the user's supplied benchmark as a craft-level reference, not a layout to clone. Never copy its branding, assets, text, or sample metrics, and never invent data to match its density.
+- When data is unavailable, design a deliberate, proportionate empty/unavailable state with truthful context and a real next step. Do not replace missing metrics with fabricated charts or counts.
+
+
+### R-50 — Component-level craft and contextual creativity are mandatory
+
+- For substantial UI work, every key component family must be designed around its actual purpose, content anatomy, hierarchy, interaction contract, brand, and responsive transformation. Use `kurasi-ui/references/context-designed-component-craft.md`.
+- Cards, forms, tables, buttons, filters, navigation, dialogs, charts, uploaders, and other controls must not default to a generic repeated anatomy. A card is not automatically an icon circle + heading + paragraph + badge; a form is not automatically a stack of identical full-width inputs.
+- Creativity must be visible in meaningful component anatomy, proportions, typography, surfaces, media, and states. Do not confuse creativity with arbitrary decoration, random asymmetry, or inconsistent controls.
+- Use shared design tokens and purposeful variants to preserve consistency without making every component look identical.
+- When the brief requests professional, creative, polished, or premium UI, key component families require rendered evidence and must not fail the component-level quality gate.
+
+### R-51 — Select the correct visual archetype for the product surface
+
+- Distinguish operational/application interfaces from public-facing landing and marketing websites. They have different user goals, information density, narrative structure, and visual priorities.
+- For enterprise dashboards and data-heavy applications, apply `kurasi-ui/references/dashboard-and-enterprise-application-design.md`.
+- For landing pages, product websites, and marketing experiences, apply `kurasi-ui/references/landing-page-and-marketing-site-design.md`.
+- Apply both relevant references when a product contains both surfaces. Do not force marketing-page decoration into operational screens or reduce a marketing website to an admin-dashboard composition.
+- When users provide visual references, extract hierarchy, composition, typography, media use, component craft, and quality level. Do not copy brand names, logos, text, assets, proprietary layouts, or sample metrics.
 
 # Part 3: liveliness and visual direction
 
@@ -742,6 +767,8 @@ All questions must be answered **No**. A Yes is a FAIL.
 - [ ] Is significant UI delivered with no product-specific visual language or as an uncustomized framework demo? (R-46)
 - [ ] Is the page boxified through repeated, unjustified cards, panels, badges, or identical component templates? (R-47)
 - [ ] Has significant UI been delivered without a rendered visual refinement pass, or has visual quality been claimed without browser evidence? (R-48)
+- [ ] Do key components use a generic repeated anatomy without regard to their task, content, states, or responsive behavior? (R-50)
+- [ ] Has the wrong visual archetype been applied, or have applicable dashboard/landing-page quality references been skipped? (R-51)
 
 ## Block 2 — Purpose-Gate
 
@@ -799,6 +826,8 @@ All questions must be answered **No**. A Yes is a FAIL.
 - [ ] Does significant UI have a product-specific visual language and custom component treatment beyond superficial palette/radius changes? (R-46)
 - [ ] Does the rendered page avoid unjustified boxification and repeated default templates? (R-47)
 - [ ] Was a separate rendered visual refinement pass completed and evidenced? (R-48)
+- [ ] Do key cards, forms, tables, actions, and specialized components have contextual anatomy rather than generic repeated styling? (R-50)
+- [ ] Was the correct dashboard, landing-page, or combined visual archetype applied and reviewed? (R-51)
 
 ## Required delivery report
 

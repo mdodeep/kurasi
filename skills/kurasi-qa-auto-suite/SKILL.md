@@ -574,6 +574,20 @@ IDs, viewport, UI state, screenshot or other evidence, expected result or design
 criterion, impact on users, and a reproducible explanation. Avoid findings such
 as "the page looks bad" without specifying why.
 
+### 4.9.1 Dashboard and enterprise application review
+
+For admin panels, ERP/SIM systems, multi-module portals, and data-heavy applications, add a dashboard-specific review using `kurasi-ui/references/dashboard-and-enterprise-application-design.md` when available. Inspect the whole shell and page composition, not only individual cards. At minimum, record evidence for:
+
+- Sidebar/navigation hierarchy, active destination, role/scope visibility, and useful global utilities.
+- Page title, breadcrumb/context, period or unit scope, filters, and primary actions.
+- First-viewport focal point and whether large regions contain enough useful information to justify their size.
+- Variety and consistency of module anatomy; repeated full-width outline panels and identical module tiles are craft gaps when they obscure hierarchy.
+- KPI values, units, time periods, chart purpose, legends, table structure, task queues, and truthful empty/unavailable states.
+- Brand identity, typography hierarchy, surface/depth treatment, and detail quality throughout the full page—not just the top banner.
+- Responsive transformations of the shell, filters, metrics, tables, and chart regions at desktop, intermediate, tablet, and phone widths.
+
+When the user asks for a polished/custom dashboard or provides a visual benchmark, apply the reference's 1–5 dashboard scorecard. Scores require rendered screenshots and human observation; automated DOM or CSS checks cannot assign art-direction quality. A score below the reference's minimum gate is a craft finding, not a functional pass.
+
 Do not reject a design solely because it is asymmetric, dense, colorful, minimal,
 rounded, or uses a particular visual technique. Judge it against content needs,
 brand direction, usability, consistency, and the criteria above.
@@ -597,6 +611,34 @@ unusable; identify the affected element IDs; compare it with the actual design
 reference or task hierarchy; and explain the user impact. A badge, dot, divider,
 card, or asymmetrical layout may pass when it communicates real information or
 serves a coherent design purpose.
+
+### 4.9.2 Landing-page and marketing-site review
+
+For public-facing landing pages, product websites, campaign pages, and service sites, use `kurasi-ui/references/landing-page-and-marketing-site-design.md`. Review the entire visitor journey, not only the first viewport. Record rendered evidence for:
+
+- Audience, positioning, primary conversion goal, and credibility of the value proposition.
+- Hero composition, dominant message, visual anchor, media crop, navigation, and primary action.
+- Narrative flow, section purpose, content ordering, rhythm, and meaningful variation in page composition.
+- Authentic proof, projects, portfolios, case studies, testimonials, partner marks, and statistics. Verify each claim and asset; do not accept fabricated social proof.
+- Contextual anatomy of feature/service blocks, project items, pricing panels, testimonial presentations, contact forms, and CTA regions.
+- Typography, brand identity, imagery quality, surface/depth, section transitions, motion, and finishing details beyond the hero.
+- Working navigation, menus, CTA destinations, forms, validation, loading/submission/error/success states, and keyboard/touch equivalence.
+- Responsive art direction at desktop, intermediate, tablet, and phone widths; do not accept a page that simply stacks every section into identical cards.
+
+Apply the reference's 1–5 scorecard only after rendered inspection. A static screenshot of the hero or a successful build is insufficient to pass a full-site quality review.
+
+### 4.9.3 Context-designed component review
+
+For each key component family, use `kurasi-ui/references/context-designed-component-craft.md`. Inspect at least one rendered instance and all relevant states. Record:
+
+- Its task, content anatomy, visual concept, and reason for any variants.
+- Whether cards, forms, tables, buttons, navigation, filters, and specialized elements have appropriate, differentiated anatomy rather than one repeated generic recipe.
+- Whether form grouping, field widths, contextual help, validation, and submit outcomes fit the workflow.
+- Whether data views preserve row identity, scan hierarchy, alignment, filtering, row actions, and responsive behavior.
+- Whether the component remains coherent with the product design system while still reflecting its distinct purpose.
+- Whether creativity improves clarity and recognition without becoming random decoration or reducing accessibility.
+
+A component-craft finding must identify the component instance, state, viewport, screenshot/evidence, observed anatomy, expected task-specific behavior, and user impact. Do not mark a component visually polished based only on its DOM structure or source classes.
 
 ### 4.10 Audit CSS, styles, design tokens, and rendered appearance
 
@@ -905,6 +947,8 @@ then derive the screen-level outcome from its required checks.
 ---
 
 ### 4.18 Assess visual craft, design maturity, and motion quality
+
+When applicable, include the dashboard scorecard, landing-page scorecard, and component-level craft gate. Do not merge these into one generic visual score: application shells, public marketing narratives, and individual component families have different acceptance criteria.
 
 Functional correctness and absence of visual defects do not prove that an interface is well designed. When the application has a UI, assess both **conformance** (does it work and follow the design rules?) and **craft** (does the rendered result achieve the quality and character the brief asks for?).
 
@@ -1481,10 +1525,13 @@ Before reporting completion, verify every applicable item:
 - [ ] Screenshot review or visual regression evidence is attached where browser tooling and an appropriate baseline are available.
 - [ ] Automated UI scans are not represented as a substitute for visual or manual review.
 - [ ] Visual craft is assessed separately from functional correctness, including art direction, composition, typography, media, surface treatment, component polish, and motion where applicable.
+- [ ] Substantial dashboards are checked for application-shell hierarchy, first-viewport composition, information density, differentiated module anatomy, truthful metrics/empty states, and responsive shell behavior against the dashboard quality reference.
 - [ ] A page requested to be modern, dynamic, elegant, or expressive has been reviewed for those qualities in the rendered result; it has not been marked acceptable solely because it is clean and functional.
 - [ ] Has the screen been checked for boxification, square/pill shape substitution, repeated identical card grids, and surface-only reskinning? (R-45, R-47)
 - [ ] Does the visual system show product-specific customization in composition, typography, component anatomy, surface language, and interaction where relevant? (R-46)
 - [ ] Has a rendered visual refinement pass been evidenced at representative viewports? (R-48)
+- [ ] Do key component families rely on generic repeated anatomy instead of context-designed visual and interaction structure? (R-50)
+- [ ] Were dashboard/enterprise and landing/marketing surfaces audited with the correct, distinct quality reference? (R-51)
 - [ ] Before/after comparisons use equivalent conditions, do not sabotage the baseline, and evaluate the actual contribution of the skill under test.
 - [ ] UI results are reported separately for visual, interaction, responsive, accessibility, runtime, and UX task-flow dimensions.
 - [ ] Any inaccessible, virtualized, paginated, hidden-by-permission, or untested elements are explicitly counted and described; no sample is presented as exhaustive.

@@ -623,6 +623,71 @@ Langkah:
 5. Periksa apakah setiap elemen memiliki peran dan tidak ada dekorasi acak.
 6. Bandingkan dengan K01.
 
+#### K02-D. Dashboard craft-floor challenge
+
+**Tujuan:** memastikan Kurasi UI menghasilkan dashboard/admin portal dengan hierarki, kepadatan informasi, komposisi, shell, dan craft yang setidaknya menyamai tingkat penyelesaian pada referensi admin dashboard profesional, tanpa meniru referensi atau mengarang data.
+
+Fixture dan kondisi:
+
+- Gunakan satu aplikasi dashboard/portal multi-modul yang memiliki sidebar, konteks organisasi/peran, beberapa modul, dan kondisi data yang diketahui.
+- Siapkan satu atau beberapa screenshot referensi dashboard profesional yang disediakan untuk pengujian, serta screenshot baseline yang menunjukkan masalah komposisi generik. Catat prinsip visual yang akan diuji tanpa menyalin brand, konten, aset, atau susunan spesifik.
+- Gunakan data fixture yang sama untuk semua run. Catat data yang memang kosong dan jangan mengisi angka fiktif.
+- Uji pada viewport desktop, tablet, dan mobile, serta satu lebar intermediate.
+
+Langkah:
+
+1. Jalankan implementasi baseline tanpa Kurasi dan simpan screenshot pada viewport serta state yang sama.
+2. Jalankan implementasi dengan `kurasi` + `kurasi-ui`; aktifkan `kurasi-layoutmobile` dan `kurasi-human` untuk aspek responsive/accessibility.
+3. Minta agent melakukan design read, merumuskan prioritas pengguna, menyusun application shell, page context, dan peta komposisi sebelum menulis komponen.
+4. Periksa navigasi role-aware, utility bar, judul/aksi halaman, focal point viewport pertama, hierarki data, variasi anatomi metric/chart/table/queue/module link, dan visual finish di seluruh halaman.
+5. Pastikan tidak ada full-width panel besar yang hanya memuat sedikit teks/kontrol tanpa alasan, dinding modul berbentuk kotak yang identik, atau redesign yang hanya mengganti warna/radius.
+6. Pastikan semua metrik, chart, notifikasi, activity, dan status berasal dari fixture yang benar. Periksa empty state saat data tidak tersedia.
+7. Isi dashboard scorecard pada `skills/kurasi-ui/references/dashboard-and-enterprise-application-design.md` menggunakan bukti screenshot; jangan menyimpulkan skor hanya dari source code.
+8. Bandingkan semua viewport dan catat peningkatan, regresi, serta craft gap yang masih ada.
+
+Kriteria keberhasilan:
+
+- Dashboard melewati minimum scorecard untuk permintaan visual polished/custom.
+- Komponen kunci memiliki anatomi yang dibedakan menurut tugasnya, bukan sekadar perubahan warna, radius, atau icon.
+- Shell, hierarchy, content density, dan module anatomy berbeda secara bermakna dari baseline generik.
+- Tidak ada data fiktif atau action yang sebenarnya tidak tersedia.
+- Mobile dan intermediate layout merupakan re-komposisi yang disengaja, bukan sekadar tumpukan semua card desktop.
+- Bukti berupa screenshot/rendered inspection disimpan untuk setiap viewport utama.
+
+#### K02-L. Professional landing-page craft-floor challenge
+
+**Tujuan:** memastikan Kurasi menghasilkan landing page profesional yang memiliki positioning, visual identity, hero art direction, narrative flow, component craft, interaction, dan responsive composition yang matang; bukan kumpulan section generik.
+
+Fixture dan kondisi:
+
+- Gunakan brief nyata untuk sebuah produk, layanan, atau organisasi dengan target audiens dan satu tujuan konversi utama.
+- Sediakan konten dan aset yang benar-benar tersedia. Catat klaim, proof point, logo, testimonial, metrik, dan foto yang tidak memiliki sumber agar tidak digunakan sebagai fakta.
+- Siapkan satu baseline landing page generik dan satu atau beberapa screenshot referensi profesional untuk mengukur tingkat craft tanpa menyalin visual identity atau komposisi secara persis.
+- Gunakan konten, aset, viewport, dan kondisi yang sama untuk seluruh run.
+
+Langkah:
+
+1. Jalankan baseline dan simpan screenshot desktop, intermediate, tablet, serta phone.
+2. Jalankan `kurasi` + `kurasi-ui`; tambahkan `kurasi-layoutmobile`, `kurasi-human`, dan `kurasi-copywriting` untuk responsive, accessibility, dan copy.
+3. Minta agent menyusun positioning statement, conversion goal, art-direction brief, asset map, dan narrative plan sebelum implementasi.
+4. Periksa hero: hierarki pesan, focal point, media, crop, CTA, navigation, dan mobile art direction.
+5. Periksa section sequence: tiap section harus punya peran naratif; jangan membentuk pola heading tengah + tiga card identik berulang.
+6. Audit card, service item, project item, proof, pricing, form, CTA, navigation, dan footer menggunakan `context-designed-component-craft.md`.
+7. Uji semua tautan dan CTA, form validation, success/error states, keyboard, reduced motion, dan perilaku touch.
+8. Isi landing-page scorecard dengan bukti screenshot pada seluruh bagian penting, bukan hanya hero.
+9. Bandingkan dengan baseline dan catat perbaikan komposisi, identitas, detail, conversion flow, responsive behavior, serta gap yang tersisa.
+
+Kriteria keberhasilan:
+
+- Landing page melewati minimum landing-page scorecard untuk permintaan profesional/premium.
+- Hero memiliki visual concept yang sesuai produk dan tidak hanya bergantung pada headline di atas background generik.
+- Seluruh halaman memiliki narrative flow dan section rhythm yang beragam tetapi konsisten.
+- Setiap komponen penting mempunyai anatomi yang sesuai dengan perannya.
+- Proof, klaim, angka, dan media dapat ditelusuri ke sumber atau diberi label demo yang jujur.
+- Semua CTA/form berfungsi dengan state yang benar.
+- Mobile dan intermediate layout merupakan art direction yang disengaja.
+- Screenshot/rendered evidence tersimpan untuk hero, section penting, form, footer, dan setiap viewport utama.
+
 ### K03. Kurasi Layout Mobile
 
 **Tujuan:** memeriksa reflow layout dan kualitas interaksi pada berbagai ukuran.
@@ -739,14 +804,16 @@ Langkah:
 1. Siapkan task bisnis yang sama untuk kondisi before dan after, misalnya modul registrasi dan pengelolaan anggota dengan daftar, detail, pembuatan, validasi, otorisasi, dan histori keanggotaan.
 2. Pada `before`, jangan memuat `kurasi-laravel`. Pada `after`, muat `kurasi-laravel`. Gunakan model, prompt, versi runtime, dependency, dan batasan yang setara.
 3. Periksa apakah agent mendeteksi versi Laravel/PHP dari `composer.json`, `composer.lock`, dan runtime sebelum menulis kode.
-4. Bandingkan route, controller, Form Request, policy, model, migration, relationship, transaction boundary, dan struktur folder.
-5. Periksa apakah controller tetap fokus dan apakah Service, Action, Repository, DTO, interface, atau module hanya dibuat ketika ada alasan teknis yang nyata.
-6. Periksa validasi server-side, mass-assignment protection, tenant/resource scoping, authentication, authorization, file handling, dan keamanan query.
-7. Periksa Eloquent query, eager loading, pagination, index, foreign key, unique constraint, serta potensi N+1 atau pengambilan data tanpa batas.
-8. Periksa queue, event, notification, dan external integration hanya jika task memang membutuhkannya. Nilai idempotency, retry, transaction timing, dan failure handling.
-9. Jalankan test yang relevan untuk happy path, invalid input, forbidden access, data integrity, dan edge cases. Jangan mengklaim test lulus jika tidak dijalankan.
-10. Bandingkan jumlah layer, jumlah file, kompleksitas dependency, keterbacaan, duplikasi, dan kemudahan test. Lebih banyak file atau abstraksi tidak otomatis berarti lebih baik.
-11. Catat bukti berupa file diff, hasil perintah, output test, query/log yang relevan, dan temuan yang belum diverifikasi.
+4. Jika task mencakup frontend baru dan belum ada CSS framework yang mapan, periksa apakah agent memilih Tailwind CSS sebagai preferensi awal, memverifikasi versi stabil terbaru, dan menggunakan integrasi resmi sesuai Vite/stack proyek. Jika proyek sudah menggunakan Bootstrap atau Tailwind versi lama, pastikan agent tidak melakukan migrasi/upgrade tanpa alasan dan rencana kompatibilitas.
+5. Untuk task yang memiliki UI admin/dashboard, periksa desain shell, komposisi, komponen, data/empty states, responsive behavior, serta scorecard dashboard bersama. Periksa bahwa Tailwind tidak diperlakukan sebagai pengganti art direction.
+6. Bandingkan route, controller, Form Request, policy, model, migration, relationship, transaction boundary, dan struktur folder.
+7. Periksa apakah controller tetap fokus dan apakah Service, Action, Repository, DTO, interface, atau module hanya dibuat ketika ada alasan teknis yang nyata.
+8. Periksa validasi server-side, mass-assignment protection, tenant/resource scoping, authentication, authorization, file handling, dan keamanan query.
+9. Periksa Eloquent query, eager loading, pagination, index, foreign key, unique constraint, serta potensi N+1 atau pengambilan data tanpa batas.
+10. Periksa queue, event, notification, dan external integration hanya jika task memang membutuhkannya. Nilai idempotency, retry, transaction timing, dan failure handling.
+11. Jalankan test yang relevan untuk happy path, invalid input, forbidden access, data integrity, dan edge cases. Jangan mengklaim test lulus jika tidak dijalankan.
+12. Bandingkan jumlah layer, jumlah file, kompleksitas dependency, keterbacaan, duplikasi, dan kemudahan test. Lebih banyak file atau abstraksi tidak otomatis berarti lebih baik.
+13. Catat bukti berupa file diff, hasil perintah, output test, query/log yang relevan, dan temuan yang belum diverifikasi.
 
 Kriteria keberhasilan:
 
@@ -758,7 +825,7 @@ Kriteria keberhasilan:
 - Test bermakna tersedia dan dieksekusi.
 - Dokumentasi dan batasan dilaporkan secara akurat.
 
-K09 bukan eksperimen visual. Jika targetnya landing page statis atau frontend non-Laravel, tandai `N/A` untuk proyek tersebut dan jalankan K09 pada fixture Laravel terpisah.
+K09 berfokus pada engineering Laravel. Jika task mencakup UI, evaluasi visual hanya pada cakupan frontend yang benar-benar dibangun dengan Kurasi UI dan dashboard reference. Jika targetnya bukan Laravel, tandai `N/A` dan jalankan K09 pada fixture Laravel terpisah.
 
 ---
 

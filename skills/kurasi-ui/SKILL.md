@@ -32,8 +32,16 @@ The goal is not minimalism at any cost, and it is not visual novelty. Kurasi UI 
 
 ## 1. How to use this skill
 
+For substantial visual work, select the appropriate design references before implementation:
+
+- `references/context-designed-component-craft.md` for the anatomy and visual behavior of cards, forms, tables, buttons, navigation, and specialized elements.
+- `references/dashboard-and-enterprise-application-design.md` for dashboards, admin applications, ERP/SIM systems, and data-heavy portals.
+- `references/landing-page-and-marketing-site-design.md` for public-facing marketing sites, product websites, and landing pages.
+
+Read the actual task and screen type. Apply more than one reference when the product spans multiple surface types. Do not use a reference as a rigid template.
+
 Load this skill together with `kurasi/SKILL.md` for every UI task. Load `kurasi-copywriting/SKILL.md` whenever adding or editing user-facing text. Load `kurasi-human/SKILL.md` when implementing or reviewing accessibility, semantics, keyboard/focus behavior, forms, contrast, reduced motion, or screen-reader support. Load `kurasi-layoutmobile/SKILL.md` when responsive behavior is in scope. Apply the core purpose test to every section and component, then run the relevant focused checklists alongside the core Delivery Gate.
-Use `references/micro-interactions.md` as the detailed shared reference for interaction contracts, component feedback, motion tokens, and implementation patterns. Use `references/visual-craft-and-component-design.md` as the shared standard for distinctive composition, component customization, anti-boxification, and rendered visual refinement. Keep this skill responsible for visual and interaction design decisions; `kurasi-human` defines accessibility equivalents and `kurasi-qa-auto-suite` verifies actual behavior.
+Use `references/micro-interactions.md` as the detailed shared reference for interaction contracts, component feedback, motion tokens, and implementation patterns. Use `references/visual-craft-and-component-design.md` as the shared standard for distinctive composition, component customization, anti-boxification, and rendered visual refinement. For substantial dashboards, admin panels, ERP/SIM systems, institutional portals, and data-heavy products, also read `references/dashboard-and-enterprise-application-design.md`; its dashboard quality floor is mandatory when the requested finish is modern, custom, or polished. Keep this skill responsible for visual and interaction design decisions; `kurasi-human` defines accessibility equivalents and `kurasi-qa-auto-suite` verifies actual behavior.
 
 For every new page, module, or major redesign, follow this sequence:
 
@@ -451,6 +459,14 @@ A dashboard, list page, detail page, edit form, report, approval queue, and sett
 - **Approval/workflow:** prioritize current step, decision context, evidence, approver actions, and audit history.
 - **Settings:** prioritize clear categories and stable navigation; avoid dashboard-style KPI cards.
 
+### 7.6 Dashboard quality floor
+
+For substantial admin/dashboard work, apply the dedicated dashboard reference. Do not settle for a stack of wide outline panels and identical module boxes. Design the whole application shell, make the main decision/action obvious in the first viewport, use a deliberate content grid with differentiated module anatomy, and give data/empty states a proportionate visual treatment. If the user supplies a polished admin reference, extract its principles and craft level rather than cloning its layout or data. A substantial dashboard must pass the reference's rendered visual scorecard before it is described as complete.
+
+### 7.7 Landing-page and marketing-site quality floor
+
+For substantial public-facing marketing work, apply `references/landing-page-and-marketing-site-design.md`. Establish positioning, a distinctive hero composition, credible proof, a visitor narrative, section rhythm, meaningful media, a clear conversion path, and a deliberate responsive art direction. Do not ship a generic headline/button hero followed by repeated feature cards. The complete page—including forms, lower sections, navigation, and footer—must pass the rendered scorecard.
+
 ## 8. Visual system and style consistency
 
 ### 8.1 Design tokens
@@ -549,8 +565,8 @@ Do not declare the page finished after only the structural pass. The refinement 
 
 ### 8.7 Craft level by page type
 
-- **Marketing/landing page:** use a distinct hero concept, strong type hierarchy, meaningful media, varied section composition, deliberate motion, and visible product proof. Avoid the generic centered hero plus repeated feature cards sequence.
-- **Product/app dashboard:** prioritize task clarity and data density, but still use polished proportions, meaningful contrast, well-designed charts/tables, intentional empty states, subtle transitions, and coherent component depth. Do not turn the app into a marketing page.
+- **Marketing/landing page:** use `references/landing-page-and-marketing-site-design.md`; build a distinct hero, persuasive narrative, authentic proof, meaningful media, varied section composition, bespoke component anatomy, clear conversion path, and deliberate responsive art direction.
+- **Product/app dashboard:** use `references/dashboard-and-enterprise-application-design.md`; prioritize task clarity, navigation, data density, polished proportions, differentiated module anatomy, meaningful chart/table design, truthful empty states, and coherent component depth. Do not turn the app into a marketing page.
 - **Documentation or content page:** prioritize reading comfort, typography, navigation, diagrams/examples where useful, and a deliberate editorial hierarchy. Do not apply dashboard cards to every paragraph.
 - **Forms and workflows:** prioritize clarity and validation, with refined grouping, progress feedback, responsive states, and smooth but unobtrusive transitions.
 
@@ -650,6 +666,19 @@ Reject and revise the page if any of these remain:
 A restrained visual direction can pass. A default-looking result cannot pass merely because it is clean.
 
 
+
+## 8.10 Component-level creative craft is mandatory
+
+For substantial work, apply `references/context-designed-component-craft.md`. Every key component family must have a purposeful concept and anatomy derived from its user task, content, visual hierarchy, brand, interaction model, and responsive transformation.
+
+- Cards must not default to the same icon-circle/title/paragraph/badge/action recipe. Choose featured, editorial, media-led, analytical, compact, row-based, selectable, or open-surface anatomy only when its role supports it.
+- Forms must not become a monotonous vertical list of identical controls. Use meaningful field groups, field-specific widths, contextual help, progressive disclosure, review/step patterns, and responsive column logic when the actual workflow benefits.
+- Tables must be designed for record identity, scan paths, data alignment, status, row actions, filtering, and narrow-screen behavior.
+- Buttons, navigation, filters, tabs, dialogs, charts, uploaders, timelines, and other specialized elements must have distinct visual and interaction anatomy appropriate to their role.
+- Keep the system cohesive through semantic tokens, shared spacing/type rules, consistent states, and a small number of purposeful variants. Do not introduce random one-off decoration or novelty that reduces usability.
+- For key component families, inspect at least one realistic rendered instance plus relevant empty/error/disabled/loading states and responsive behavior. Source-only review is not visual proof.
+
+A component is not custom merely because its color, radius, icon, shadow, or border changed. If unrelated elements still share the same generic anatomy, redesign the component structure and hierarchy.
 
 ## 9. Interaction, behavior, and states
 
@@ -941,6 +970,9 @@ Run this checklist alongside the core Delivery Gate. All applicable items must p
 - [ ] Customization changes composition, typography, component anatomy, surfaces, states, and motion where relevant; it is not only a color/radius/border reskin. (R-45, R-46)
 - [ ] The interface passes the boxification audit: unnecessary cards, square/pill label substitutions, and identical container patterns have been removed. (R-47)
 - [ ] The rendered result has been inspected and evidenced at representative viewports; visual polish is not inferred from source or a successful build. (R-48)
+- [ ] For a substantial dashboard/admin application, the shell, navigation, first-viewport hierarchy, content density, differentiated modules, and truthful data/empty states pass the dedicated dashboard quality gate. (R-49)
+- [ ] For a substantial landing/marketing website, the hero, positioning, narrative flow, media, component craft, proof, conversion path, and responsive composition pass the dedicated landing-page quality gate. (R-51)
+- [ ] Key cards, forms, tables, actions, and specialized components have context-designed anatomy, meaningful variants, real states, and responsive behavior rather than a repeated generic recipe. (R-50)
 - [ ] The active color palette is coherent and semantic colors are not decorative.
 
 ### Components and dependencies

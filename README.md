@@ -1,7 +1,6 @@
 # Kurasi
 
-**Modular agent skills for interface design, accessibility, product writing,
-technical documentation, code-comment quality, and evidence-based software QA.**
+**Nine modular agent skills for crafted product UI/UX, enterprise dashboards, responsive design, accessibility, product writing, technical documentation, code quality, Laravel engineering, and evidence-based QA.**
 
 - **Author and maintainer:** [`mdodeep`](https://github.com/mdodeep)
 - **Repository:** <https://github.com/mdodeep/kurasi>
@@ -24,7 +23,13 @@ and can be selected by name. The visual-design guidance explicitly aims beyond
 sterile minimalism: when the brief calls for a modern, dynamic, or expressive
 result, agents must produce deliberate art direction, refined composition,
 considered media treatment, and a coherent motion system, then verify the
-rendered page.
+rendered page. Enterprise dashboards additionally have a dedicated quality
+floor for application shells, information density, module composition, and
+truthful data states. Public-facing landing pages have a separate narrative,
+art-direction, and conversion quality floor. Key cards, forms, tables, and other
+components must use context-designed anatomy rather than generic repeated
+patterns. New Laravel frontends prefer the latest compatible Tailwind CSS
+release when no established styling stack exists.
 
 > **Quick navigation:** [English documentation](#english) ·
 > [Dokumentasi Bahasa Indonesia](#bahasa-indonesia) ·
@@ -83,14 +88,14 @@ The repository contains nine independently installable skills.
 | Skill | Responsibility | Use it for |
 |---|---|---|
 | [`kurasi`](skills/kurasi/SKILL.md) | Core workflow, design direction, purpose checks, quality tiers, and delivery gate for interface work. | Planning, building, editing, or reviewing websites, web apps, dashboards, and other product interfaces. |
-| [`kurasi-ui`](skills/kurasi-ui/SKILL.md) | UI/UX composition, visual consistency, design systems, component customization, dependency selection, branding, micro-interactions, and motion systems. | Creating or improving crafted, modern interfaces with coherent visual hierarchy, custom component treatment, responsive behavior, and purposeful interaction feedback. |
+| [`kurasi-ui`](skills/kurasi-ui/SKILL.md) | UI/UX art direction, page composition, custom component anatomy, brand systems, motion, and separate quality standards for dashboards and landing pages. | Creating distinctive product interfaces, enterprise applications, and professional marketing websites with rendered visual evidence. |
 | [`kurasi-layoutmobile`](skills/kurasi-layoutmobile/SKILL.md) | Responsive composition, content-driven breakpoints, reflow, touch micro-interactions, mobile navigation, and overflow. | Making interfaces work across phone, tablet, laptop, and desktop while preserving interaction feedback and visual quality. |
 | [`kurasi-human`](skills/kurasi-human/SKILL.md) | Accessibility and human interaction, including WCAG guidance, keyboard access, focus, semantics, forms, accessible micro-interactions, reduced motion, zoom, and contrast checking. | Implementing or auditing interaction that remains perceivable and operable across input methods and assistive technologies. |
 | [`kurasi-copywriting`](skills/kurasi-copywriting/SKILL.md) | Product voice, UI microcopy, interaction-state messages, localization, calls to action, factual claims, and writing quality. | Writing or editing product copy and truthful pending, success, error, conflict, retry, and recovery messages. |
 | [`kurasi-docs-writer`](skills/kurasi-docs-writer/SKILL.md) | Technical documentation architecture, source verification, Markdown, tutorials, guides, README files, maintenance, and interactive behavior documentation. | Creating, reviewing, translating, or maintaining technical documentation and user-facing workflow guides. |
 | [`kurasi-code-comments`](skills/kurasi-code-comments/SKILL.md) | Source comments, docblocks, docstrings, API documentation comments, TODO markers, tooling directives, and non-obvious interaction lifecycle notes. | Writing or reviewing comments embedded in source code while preserving executable behavior. |
 | [`kurasi-qa-auto-suite`](skills/kurasi-qa-auto-suite/SKILL.md) | Evidence-based QA/QC across features, UI screens, individual elements, visuals, micro-interactions, motion, styles, scripts, backend, APIs, databases, security, and regression. | Planning, implementing, executing, and reporting comprehensive application tests with element-level evidence. |
-| [`kurasi-laravel`](skills/kurasi-laravel/SKILL.md) | Laravel engineering for small through complex production systems: modular architecture, domain ownership, workflows, financial/data integrity, tenancy, security, APIs, queues, testing, performance, and operations. | Building, reviewing, refactoring, securing, testing, and maintaining maintainable Laravel applications such as management, financial, and multi-module systems. |
+| [`kurasi-laravel`](skills/kurasi-laravel/SKILL.md) | Laravel engineering for production systems, plus a Tailwind-first preference for new Laravel frontends when no styling stack exists. | Building, securing, testing, and maintaining production Laravel applications and their user interfaces. |
 
 ### 3.1. How the skills relate
 
@@ -177,8 +182,6 @@ A pill changed into a square badge, or a rounded card changed into a sharp recta
 2. Inspect the rendered result and refine typography, composition, surface language, component anatomy, media, motion, and responsive details.
 
 Use the shared reference [`visual-craft-and-component-design.md`](skills/kurasi-ui/references/visual-craft-and-component-design.md). If browser rendering is unavailable, report visual quality as `NOT VERIFIED` rather than claiming the page is polished.
-
-## 4. Installation
 
 ## 4. Installation
 
@@ -637,7 +640,7 @@ element or add a dependency for trivial transitions.
 
 ### Tutorial 10: refine a UI beyond a framework default
 
-Use `kurasi`, `kurasi-ui`, and the relevant responsive/accessibility skills. Ask the agent to inspect the rendered page, identify repeated card grids and meaningless labels, define a product-specific composition, customize typography and component anatomy, implement the relevant motion states, and capture screenshots after a separate visual refinement pass. Require a report that distinguishes structural changes from cosmetic changes.
+Use `kurasi`, `kurasi-ui`, and the relevant responsive/accessibility skills. Ask the agent to inspect the rendered page, identify repeated card grids and meaningless labels, define a product-specific composition, customize typography and component anatomy, implement the relevant motion states, and capture screenshots after a separate visual refinement pass. Require a report that distinguishes structural changes from cosmetic changes. For a substantial admin dashboard, read `skills/kurasi-ui/references/dashboard-and-enterprise-application-design.md`; for a landing page, read `skills/kurasi-ui/references/landing-page-and-marketing-site-design.md`; for cards, forms, tables, navigation, and other elements, read `skills/kurasi-ui/references/context-designed-component-craft.md`. Require the appropriate rendered scorecard and evidence. Treat visual references as craft benchmarks, not templates to copy.
 
 ## 7. Repository resources
 
@@ -652,9 +655,27 @@ The shared, framework-neutral reference for interaction contracts, component fee
 
 Shared standards for custom composition, component craftsmanship, anti-boxification, visual refinement, and a visual quality scorecard.
 
+### `skills/kurasi-ui/references/dashboard-and-enterprise-application-design.md`
 
+Mandatory design reference for substantial dashboards, admin panels, ERP/SIM systems, and multi-module portals. It defines application-shell hierarchy, page composition, data density, differentiated module anatomy, truthful empty states, responsive behavior, a rendered dashboard scorecard, and rejection tests for generic admin layouts.
 
+### `skills/kurasi-ui/references/landing-page-and-marketing-site-design.md`
 
+Mandatory design reference for public-facing landing pages, product websites, campaign pages, and service websites. It defines positioning, hero art direction, visitor narrative, authentic proof, media treatment, conversion flow, responsive art direction, a rendered landing-page scorecard, and rejection tests for generic marketing layouts.
+
+### `skills/kurasi-ui/references/context-designed-component-craft.md`
+
+Mandatory component-level standard for cards, forms, tables, buttons, navigation, filters, charts, dialogs, uploads, and other UI elements. It requires purpose-specific anatomy, clear content hierarchy, meaningful variants, complete interaction states, responsive behavior, and rendered evidence. It explicitly rejects generic repeated component recipes.
+
+### `skills/kurasi-laravel/references/laravel-tailwind-frontend.md`
+
+Tailwind-first preference for new Laravel frontends, with compatibility-first stack inspection, current-version verification, Laravel/Vite setup, frontend primitive choices, and a UI quality gate. Existing project stacks are not migrated silently.
+
+### `RELEASE_DRAFT.md`
+
+The current publication draft containing the update summary, GitHub About description, release title, and factual release notes. Refresh it for every repository update and keep it aligned with the actual changelog.
+
+### `design.md`
 
 A general-purpose website design reference. It covers design direction,
 composition, page structure, imagery, video, typography, color, spacing,
@@ -738,6 +759,7 @@ kurasi/
 ├── THIRD_PARTY_NOTICES.md
 ├── CONTRIBUTING.md
 ├── GITHUB_METADATA.md
+├── RELEASE_DRAFT.md
 ├── DESCRIPTION.txt
 ├── design.md
 ├── test-prompt.md
@@ -745,7 +767,14 @@ kurasi/
 ├── scenario-test.md
 └── skills/
     ├── kurasi/SKILL.md
-    ├── kurasi-ui/SKILL.md
+    ├── kurasi-ui/
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── context-designed-component-craft.md
+    │       ├── dashboard-and-enterprise-application-design.md
+    │       ├── landing-page-and-marketing-site-design.md
+    │       ├── micro-interactions.md
+    │       └── visual-craft-and-component-design.md
     ├── kurasi-layoutmobile/SKILL.md
     ├── kurasi-human/
     │   ├── SKILL.md
@@ -776,7 +805,9 @@ kurasi/
     │       ├── ui-style-script-inventory-template.md
     │       └── ui-dom-audit-playwright-example.md
     └── kurasi-laravel/
-        └── SKILL.md
+        ├── SKILL.md
+        └── references/
+            └── laravel-tailwind-frontend.md
 ```
 
 The Human and QA skill directories contain additional reference files. See the
@@ -898,7 +929,14 @@ Kurasi membantu agent untuk:
 
 Kurasi tidak menetapkan satu gaya visual, bahasa pemrograman, framework, test
 runner, atau format dokumentasi. Semua skill bersifat modular. Gunakan hanya
-skill yang sesuai dengan pekerjaan.
+skill yang sesuai dengan pekerjaan. Dashboard enterprise memiliki quality
+floor khusus untuk application shell, hierarki informasi, kepadatan data, dan
+komposisi modul. Landing page memiliki quality floor tersendiri untuk
+positioning, hero, alur narasi, media, bukti, dan konversi. Card, form, tabel,
+navigasi, serta elemen lain harus memiliki anatomi yang dirancang sesuai fungsi
+dan konteksnya, bukan pola generik yang diulang. Frontend Laravel baru
+mengutamakan Tailwind CSS stabil terbaru yang kompatibel ketika proyek belum
+memiliki styling stack.
 
 ## 2. Hal yang bukan bagian dari Kurasi
 
@@ -924,14 +962,14 @@ Repository ini menyediakan sembilan skill yang dapat diinstal secara terpisah.
 | Skill | Tanggung jawab | Gunakan untuk |
 |---|---|---|
 | [`kurasi`](skills/kurasi/SKILL.md) | Alur kerja utama, arah desain, pengujian tujuan, tingkat kualitas, dan delivery gate untuk pekerjaan antarmuka. | Merencanakan, membangun, mengubah, atau meninjau website, web app, dashboard, dan antarmuka produk. |
-| [`kurasi-ui`](skills/kurasi-ui/SKILL.md) | UI/UX, komposisi visual, konsistensi desain, design system, komponen, dependency, branding, dan interaksi frontend. | Membuat atau memperbaiki layout, komponen, style, hierarki visual, dan perilaku frontend. |
+| [`kurasi-ui`](skills/kurasi-ui/SKILL.md) | Art direction UI/UX, komposisi halaman, anatomi komponen custom, sistem brand, motion, serta standar dashboard dan landing page yang terpisah. | Membuat antarmuka produk, aplikasi enterprise, dan website marketing profesional yang khas dengan bukti visual hasil render. |
 | [`kurasi-layoutmobile`](skills/kurasi-layoutmobile/SKILL.md) | Komposisi responsif, breakpoint berdasarkan konten, reflow, interaksi sentuh, navigasi mobile, dan overflow. | Menyesuaikan antarmuka untuk ponsel, tablet, laptop, dan desktop. |
 | [`kurasi-human`](skills/kurasi-human/SKILL.md) | Aksesibilitas dan interaksi manusia, termasuk WCAG, keyboard, focus, semantik, form, motion, zoom, dan contrast checker. | Membuat atau mengaudit interaksi dan konten yang aksesibel. |
 | [`kurasi-copywriting`](skills/kurasi-copywriting/SKILL.md) | Voice produk, microcopy UI, pesan produk, lokalisasi, CTA, klaim faktual, dan kualitas tulisan. | Menulis atau menyunting copy produk, landing page, label, pesan, serta teks untuk pengguna. |
 | [`kurasi-docs-writer`](skills/kurasi-docs-writer/SKILL.md) | Arsitektur dokumentasi teknis, verifikasi sumber, Markdown, tutorial, panduan, README, dan pemeliharaan dokumentasi. | Membuat, meninjau, menerjemahkan, atau memelihara dokumentasi teknis. |
 | [`kurasi-code-comments`](skills/kurasi-code-comments/SKILL.md) | Komentar sumber kode, docblock, docstring, komentar API, TODO, dan direktif tooling. | Menulis atau meninjau komentar di dalam kode tanpa mengubah perilaku executable. |
 | [`kurasi-qa-auto-suite`](skills/kurasi-qa-auto-suite/SKILL.md) | QA/QC berbasis bukti untuk fitur, screen UI, setiap instance elemen, visual, interaksi, style, script, backend, API, database, keamanan, dan regresi. | Merencanakan, menerapkan, menjalankan, dan melaporkan pengujian aplikasi secara menyeluruh. |
-| [`kurasi-laravel`](skills/kurasi-laravel/SKILL.md) | Engineering khusus Laravel: arsitektur sesuai versi, routing, validasi, Eloquent, database, otorisasi, keamanan, API, queue, testing, performa, dan deployment. | Membangun, meninjau, merapikan, men-debug, mengamankan, menguji, dan memelihara aplikasi Laravel tanpa arsitektur yang tidak diperlukan. |
+| [`kurasi-laravel`](skills/kurasi-laravel/SKILL.md) | Engineering Laravel sesuai versi proyek, mencakup backend production dan preferensi Tailwind-first untuk frontend Laravel baru jika belum ada styling stack. | Membangun, meninjau, mengamankan, menguji, serta memelihara aplikasi Laravel dan antarmukanya. |
 
 ### 3.1. Hubungan antar-skill
 
@@ -1018,8 +1056,6 @@ Pill yang diganti menjadi badge kotak, atau card rounded yang diganti menjadi re
 2. Periksa hasil render, lalu sempurnakan typography, komposisi, surface language, anatomy komponen, media, motion, dan detail responsive.
 
 Gunakan reference bersama [`visual-craft-and-component-design.md`](skills/kurasi-ui/references/visual-craft-and-component-design.md). Jika browser tidak dapat dijalankan, laporkan kualitas visual sebagai `NOT VERIFIED`, bukan mengklaim halaman sudah polished.
-
-## 4. Instalasi
 
 ## 4. Instalasi
 
@@ -1485,7 +1521,7 @@ semua elemen atau menambah dependency untuk transisi sederhana.
 
 ### Tutorial 10: menyempurnakan UI melampaui tampilan default framework
 
-Gunakan `kurasi`, `kurasi-ui`, serta skill responsive dan accessibility yang relevan. Minta agent memeriksa halaman hasil render, menemukan grid card berulang dan label tanpa makna, menetapkan komposisi spesifik produk, mengustomisasi typography dan anatomy komponen, menerapkan state motion yang diperlukan, lalu mengambil screenshot setelah visual refinement pass terpisah. Minta laporan yang membedakan perubahan struktural dari perubahan kosmetik.
+Gunakan `kurasi`, `kurasi-ui`, serta skill responsive dan accessibility yang relevan. Minta agent memeriksa halaman hasil render, menemukan grid card berulang dan label tanpa makna, menetapkan komposisi spesifik produk, mengustomisasi typography dan anatomi komponen, menerapkan state motion yang diperlukan, lalu mengambil screenshot setelah visual refinement pass terpisah. Minta laporan yang membedakan perubahan struktural dari perubahan kosmetik. Untuk dashboard admin, baca `skills/kurasi-ui/references/dashboard-and-enterprise-application-design.md`; untuk landing page, baca `skills/kurasi-ui/references/landing-page-and-marketing-site-design.md`; untuk card, form, tabel, navigasi, dan elemen lain, baca `skills/kurasi-ui/references/context-designed-component-craft.md`. Wajibkan scorecard dan bukti hasil render sesuai tipe halaman. Referensi visual adalah benchmark craft, bukan template untuk disalin.
 
 ## 7. Sumber daya repository
 
@@ -1499,6 +1535,27 @@ Referensi bersama yang netral framework untuk kontrak interaksi, feedback kompon
 ### `skills/kurasi-ui/references/visual-craft-and-component-design.md`
 
 Standar bersama untuk komposisi custom, craft komponen, anti-boxification, visual refinement, dan visual quality scorecard.
+
+### `skills/kurasi-ui/references/dashboard-and-enterprise-application-design.md`
+
+Referensi desain wajib untuk dashboard, admin panel, ERP/SIM, dan portal multi-modul yang substansial. Isinya mencakup hierarki application shell, komposisi halaman, kepadatan data, anatomi modul yang berbeda, empty state yang jujur, perilaku responsive, scorecard dashboard hasil render, dan rejection test untuk layout admin generik.
+
+
+### `skills/kurasi-ui/references/landing-page-and-marketing-site-design.md`
+
+Standar wajib untuk landing page publik, website produk, campaign, dan website layanan. Mengatur positioning, art direction hero, narasi pengunjung, proof yang valid, media, alur konversi, responsive art direction, scorecard hasil render, dan penolakan layout marketing yang generik.
+
+### `skills/kurasi-ui/references/context-designed-component-craft.md`
+
+Standar wajib tingkat komponen untuk card, form, tabel, button, navigasi, filter, chart, dialog, upload, dan elemen UI lainnya. Mewajibkan anatomi sesuai fungsi, hierarki konten, varian yang bermakna, state interaksi lengkap, perilaku responsif, dan bukti hasil render. Menolak pola komponen generik yang diulang tanpa konteks.
+
+### `skills/kurasi-laravel/references/laravel-tailwind-frontend.md`
+
+Preferensi Tailwind-first untuk frontend Laravel baru, termasuk pemeriksaan kompatibilitas stack, verifikasi versi terbaru, setup Laravel/Vite, pilihan komponen frontend, dan quality gate UI. Stack proyek yang sudah ada tidak dimigrasikan secara diam-diam.
+
+### `RELEASE_DRAFT.md`
+
+Draft publikasi terkini yang memuat summary pembaruan, description GitHub About, release title, dan release notes berbasis perubahan aktual. Perbarui file ini setiap kali repository berubah dan jaga agar isinya sesuai dengan changelog.
 
 ### `design.md`
 
@@ -1585,6 +1642,7 @@ kurasi/
 ├── THIRD_PARTY_NOTICES.md
 ├── CONTRIBUTING.md
 ├── GITHUB_METADATA.md
+├── RELEASE_DRAFT.md
 ├── DESCRIPTION.txt
 ├── design.md
 ├── test-prompt.md
@@ -1592,7 +1650,14 @@ kurasi/
 ├── scenario-test.md
 └── skills/
     ├── kurasi/SKILL.md
-    ├── kurasi-ui/SKILL.md
+    ├── kurasi-ui/
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── context-designed-component-craft.md
+    │       ├── dashboard-and-enterprise-application-design.md
+    │       ├── landing-page-and-marketing-site-design.md
+    │       ├── micro-interactions.md
+    │       └── visual-craft-and-component-design.md
     ├── kurasi-layoutmobile/SKILL.md
     ├── kurasi-human/
     │   ├── SKILL.md
@@ -1623,7 +1688,9 @@ kurasi/
     │       ├── ui-style-script-inventory-template.md
     │       └── ui-dom-audit-playwright-example.md
     └── kurasi-laravel/
-        └── SKILL.md
+        ├── SKILL.md
+        └── references/
+            └── laravel-tailwind-frontend.md
 ```
 
 Folder Human dan QA memiliki file referensi tambahan. Lihat struktur repository
