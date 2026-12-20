@@ -10,6 +10,10 @@ Kurasi requires a deliberate, product-specific visual system. The result may be 
 
 This is not an instruction to add decoration to every screen, or to make every component bespoke from scratch. It is an instruction to customize the overall visual experience and the components that carry the product's identity, while preserving a coherent and maintainable system.
 
+### Use the brief as the comparison point
+
+Before the first render, record the primary decision, the artifact that proves it and the interaction that follows. Use [visual direction](visual-direction.md) to compare approaches for an open brief. When assessing a reference, identify which parts the user wants to change. A negative example must never become the target for a visual similarity score. Capture a matched baseline where possible and describe the observable difference on the final render.
+
 ## 2. The distinction between consistency and sameness
 
 Consistency means shared rules for:

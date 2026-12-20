@@ -1,62 +1,66 @@
-# GitHub Release Draft
+# GitHub release draft
 
-> Status: Unreleased draft. No version tag has been assigned and this release has not been published.
+> Unreleased draft. The proposed tag is `v1.2.0`. No tag or release has been published by this update.
 
-## Summary
+## Summary (GitHub Desktop)
 
-Strengthens Kurasi's visual quality standards for professional landing pages, enterprise applications, and purpose-built UI components, with separate rendered quality gates for each surface type.
+feat: improve UI design and Tailwind guidance across Kurasi
 
-## Description (GitHub About)
+## Description (GitHub Desktop)
 
-Nine modular AI agent skills for professional UI/UX, enterprise dashboards, distinctive landing pages, context-designed components, responsive design, accessibility, Tailwind-first Laravel, and evidence-based QA/QC.
+Update all nine skills to plan layouts around real user decisions. Evaluate Tailwind CSS and compatible component libraries across web stacks while preserving existing design systems.
+
+Add checks for placeholder copy, competing dashboard panels and repetitive landing pages. Verify responsive behavior, keyboard access and motion against rendered evidence. Move detailed procedures into references and update both README languages.
 
 ## Release Title
 
-Kurasi — Professional UI Craft, Landing Pages & Context-Designed Components
+Kurasi v1.2.0 — Tailwind CSS Across Web Stacks and Product-Specific UI
 
 ## Release Notes
 
 ### Added
 
-- Added a professional landing-page and marketing-site design standard covering positioning, hero art direction, visitor narrative, credible proof, media direction, conversion flow, responsive composition, rendered scorecard, and explicit rejection tests.
-- Added a context-designed component-craft standard for cards, forms, tables, buttons, navigation, filters, charts, dialogs, uploads, and other UI elements.
-- Added Core rules R-50 and R-51 to require purpose-specific component anatomy and the correct visual archetype for application versus marketing surfaces.
-- Added a dedicated landing-page craft-floor scenario and QA procedures for component-level rendered inspection.
+- R-52 guides Tailwind CSS and component library decisions across web stacks, including projects with existing styles or no build step.
+- R-53 compares distinct layout options for open briefs and starts with the most important user decision.
+- R-54 checks the rendered result against the brief, including examples the user wants to avoid.
+- Added seven regression scenarios covering landing pages, an exam dashboard, offline HTML, Tailwind v3 and v4, and non-UI work.
 
 ### Changed
 
-- Removed external reference-site names from dashboard documentation. Supplied visual references are now treated as anonymous quality benchmarks; only transferable design principles are used.
-- Strengthened component requirements: a card must not default to an icon circle, heading, paragraph, and badge; a form must not default to a monotonous stack of identical fields; tables, actions, navigation, and specialized elements must be designed around their actual jobs.
-- Added distinct acceptance standards for enterprise dashboards and public-facing landing pages. Products containing both surfaces must apply both standards without mixing their visual archetypes.
-- Strengthened responsive guidance so hero art direction, section rhythm, and contextual component anatomy survive mobile and intermediate breakpoints.
-- Updated the bilingual README, design guide, QA skill, scenario tests, repository metadata, and build prompt.
+- Updated all nine skills. Moved detailed procedures into focused references and refreshed the English and Indonesian documentation.
+- Replaced project-specific package lists with selection guidance for accessible primitives, icons, tables, charts and motion.
+- Extended QA templates to record the styling decision, production behavior, visible changes and retest evidence.
 
-### Preserved
+### Fixed
 
-- All nine skill names, `mdodeep` author metadata, MIT licensing, and applicable third-party notices.
-- Existing dashboard quality floor, Tailwind-first preference for new Laravel frontends without an established CSS stack, and compatibility-first behavior for existing projects.
-- Accessibility, coherent micro-interactions, evidence-based QA, and truthful data/claims requirements.
+- Corrected reversed pass conditions in the delivery checklist.
+- Clarified how to handle placeholder copy, repeated page sections, competing dashboard panels and missing browser evidence.
 
-### Install
+### Compatibility and upgrade
 
-Install all skills:
+- All nine skill names remain unchanged. Existing CSS stacks stay in place unless a migration is authorized. No UI dependency is installed automatically.
+- For manual updates, replace each complete skill folder, including its `references/` directory. Keep any local customizations separately.
+- The MIT license and existing third-party notices are preserved.
 
-```bash
-npx skills add mdodeep/kurasi --all
-```
+---
 
-Install only the UI/design specialists:
+## Repository About
 
-```bash
-npx skills add mdodeep/kurasi --skill kurasi
-npx skills add mdodeep/kurasi --skill kurasi-ui
-npx skills add mdodeep/kurasi --skill kurasi-layoutmobile
-```
+Nine AI agent skills for product UI/UX, Tailwind CSS and component selection, responsive layouts, accessibility, copywriting, documentation, code comments, Laravel and evidence-based QA.
 
-Install the Laravel skill when working on a Laravel project:
+## Local preview
+
+From the extracted repository root, list the skills before installing.
 
 ```bash
-npx skills add mdodeep/kurasi --skill kurasi-laravel
+npx skills add . --list
 ```
 
-Replace the relevant installed skill folders when using a manual installation. Start a new coding-agent session if the environment does not reload modified skill files automatically.
+The default GitHub branch will serve these changes only after the update is merged.
+
+## Maintainer verification
+
+- Base snapshot from `mdodeep/kurasi` on `main` at `26cecd6784102fc984504af4490d37c4fa995412`. The archive contains repository files only.
+- Skills CLI 1.11.0 found all nine skills in the local checkout. The frontmatter, local links, rule index and Markdown fences were checked. The contrast utility passed its nine reference cases.
+- Temporary Vite builds used Tailwind CSS 4.3.5 and Chromium. The example button and responsive grid were exercised at 320, 390, 495, 496, 768, 1024 and 1440 CSS pixels. A separate React and Radix Dialog example checked keyboard and pointer behavior, portal styles, focus return and motion preferences at 320, 768 and 1440 pixels.
+- Planning exercises covered a new booking UI, a Blade and Bootstrap workflow and a single-file offline schedule. These were planning checks only. The examples do not establish visual quality for every generated site or compatibility with every listed library. No production application was modified.

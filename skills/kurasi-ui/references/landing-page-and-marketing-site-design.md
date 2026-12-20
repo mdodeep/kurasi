@@ -23,6 +23,10 @@ Before creating sections, answer:
 
 Do not use generic claims, stock facts, invented customer logos, fabricated reviews, or unsupported metrics as substitutes for positioning. If proof is missing, use honest process explanations, capabilities, or a direct demonstration instead.
 
+### Check that the page can stand on its own
+
+Mark every reference as desired, unwanted, current or usable media. An unwanted example defines a visible failure to avoid. Replace author instructions, empty mockups, reserved proof sections and generic CTAs before final delivery. If assets are missing, design around a real example, a working interaction or a legible typographic idea. Cut sections that answer the same question. Compare the first, middle and last viewport at actual size to catch interchangeable columns and unreadably small details. See [the two landing-page exercises](visual-direction.md).
+
 ## 3. Art-direct the hero as a complete composition
 
 The hero is the first major brand statement. It should feel authored, not generated from a stock template.

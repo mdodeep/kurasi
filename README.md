@@ -28,13 +28,14 @@ floor for application shells, information density, module composition, and
 truthful data states. Public-facing landing pages have a separate narrative,
 art-direction, and conversion quality floor. Key cards, forms, tables, and other
 components must use context-designed anatomy rather than generic repeated
-patterns. New Laravel frontends prefer the latest compatible Tailwind CSS
-release when no established styling stack exists.
+patterns. Kurasi evaluates Tailwind CSS and component libraries across web
+projects. It prefers Tailwind for compatible new frontends without an
+established styling layer and preserves existing systems for scoped changes.
 
 > **Quick navigation:** [English documentation](#english) ·
 > [Dokumentasi Bahasa Indonesia](#bahasa-indonesia) ·
-> [Installation](#installation) · [Skill catalog](#skill-catalog) ·
-> [Tutorials](#tutorials) · [Repository structure](#repository-structure)
+> [Installation](#4-installation) · [Skill catalog](#3-skill-catalog) ·
+> [Tutorials](#6-tutorials-and-practical-workflows) · [Repository structure](#8-repository-structure)
 
 ---
 
@@ -88,7 +89,7 @@ The repository contains nine independently installable skills.
 | Skill | Responsibility | Use it for |
 |---|---|---|
 | [`kurasi`](skills/kurasi/SKILL.md) | Core workflow, design direction, purpose checks, quality tiers, and delivery gate for interface work. | Planning, building, editing, or reviewing websites, web apps, dashboards, and other product interfaces. |
-| [`kurasi-ui`](skills/kurasi-ui/SKILL.md) | UI/UX art direction, page composition, custom component anatomy, brand systems, motion, and separate quality standards for dashboards and landing pages. | Creating distinctive product interfaces, enterprise applications, and professional marketing websites with rendered visual evidence. |
+| [`kurasi-ui`](skills/kurasi-ui/SKILL.md) | Art direction, Tailwind CSS and library choices, component design, motion and rendered checks for dashboards and landing pages. | Creating distinctive product interfaces, enterprise applications, and professional marketing websites with rendered visual evidence. |
 | [`kurasi-layoutmobile`](skills/kurasi-layoutmobile/SKILL.md) | Responsive composition, content-driven breakpoints, reflow, touch micro-interactions, mobile navigation, and overflow. | Making interfaces work across phone, tablet, laptop, and desktop while preserving interaction feedback and visual quality. |
 | [`kurasi-human`](skills/kurasi-human/SKILL.md) | Accessibility and human interaction, including WCAG guidance, keyboard access, focus, semantics, forms, accessible micro-interactions, reduced motion, zoom, and contrast checking. | Implementing or auditing interaction that remains perceivable and operable across input methods and assistive technologies. |
 | [`kurasi-copywriting`](skills/kurasi-copywriting/SKILL.md) | Product voice, UI microcopy, interaction-state messages, localization, calls to action, factual claims, and writing quality. | Writing or editing product copy and truthful pending, success, error, conflict, retry, and recovery messages. |
@@ -182,6 +183,18 @@ A pill changed into a square badge, or a rounded card changed into a sharp recta
 2. Inspect the rendered result and refine typography, composition, surface language, component anatomy, media, motion, and responsive details.
 
 Use the shared reference [`visual-craft-and-component-design.md`](skills/kurasi-ui/references/visual-craft-and-component-design.md). If browser rendering is unavailable, report visual quality as `NOT VERIFIED` rather than claiming the page is polished.
+
+### 3.4. Choosing a stack and a visual direction
+
+- **R-52.** Inspect the renderer, workspace, CSS entry, lockfile and design system. For a new web interface, consider Tailwind before writing utilities from scratch. For existing projects, reuse the current stack. Compare accessible primitives for complex controls. The [implementation guide](skills/kurasi-ui/references/tailwind-and-libraries.md) covers Vite, PostCSS, Tailwind v3 and v4, React, Vue, Svelte, Angular, Laravel and constrained environments.
+- **R-53.** Identify the user's decision and the real evidence that supports it. For an open brief, compare two layouts that lead with different information or interactions. Build one working section before repeating it. See [visual direction](skills/kurasi-ui/references/visual-direction.md).
+- **R-54.** Classify unwanted references, then verify the rendered page and the primary action. Match widths, states and data before comparing. Fix observable problems and recheck. Leave untested visual quality unscored.
+
+**Example prompt**
+
+> Use Kurasi during. Redesign the exam monitor so an invigilator can find the session needing attention, inspect it and return with filters intact. The screenshot shows what I want to improve. Keep the simulation label and existing UI stack. Show the evidence at phone and desktop widths.
+
+**Updating a manual installation.** Replace complete skill folders, including `references/`. Detailed rules R-01 through R-51 now live in the [core reference](skills/kurasi/references/rules.md). The nine entry names are unchanged. Installing Kurasi does not add packages to your application.
 
 ## 4. Installation
 
@@ -766,52 +779,70 @@ kurasi/
 ├── build-kurasi-landing.md
 ├── scenario-test.md
 └── skills/
-    ├── kurasi/SKILL.md
-    ├── kurasi-ui/
+    ├── kurasi/
     │   ├── SKILL.md
     │   └── references/
-    │       ├── context-designed-component-craft.md
-    │       ├── dashboard-and-enterprise-application-design.md
-    │       ├── landing-page-and-marketing-site-design.md
-    │       ├── micro-interactions.md
-    │       └── visual-craft-and-component-design.md
-    ├── kurasi-layoutmobile/SKILL.md
-    ├── kurasi-human/
-    │   ├── SKILL.md
+    │       ├── design-diagnostics.md
+    │       └── rules.md
+    ├── kurasi-code-comments/
     │   ├── README.md
+    │   └── SKILL.md
+    ├── kurasi-copywriting/
+    │   └── SKILL.md
+    ├── kurasi-docs-writer/
+    │   ├── SKILL.md
+    │   └── references/
+    │       └── style-guide.md
+    ├── kurasi-human/
     │   ├── contrast-check.py
     │   ├── contrast_core.py
-    │   ├── mcp_server.py
-    │   ├── requirements-mcp.txt
     │   ├── LICENSE-accessibility-reference
+    │   ├── mcp_server.py
+    │   ├── README.md
+    │   ├── requirements-mcp.txt
+    │   ├── SKILL.md
     │   └── references/
     │       ├── A11Y-PATTERNS.md
     │       └── WCAG.md
-    ├── kurasi-copywriting/SKILL.md
-    ├── kurasi-docs-writer/
+    ├── kurasi-laravel/
     │   ├── SKILL.md
-    │   └── references/style-guide.md
-    ├── kurasi-code-comments/
+    │   └── references/
+    │       ├── application-architecture.md
+    │       ├── data-and-services.md
+    │       ├── laravel-tailwind-frontend.md
+    │       └── testing-and-delivery.md
+    ├── kurasi-layoutmobile/
     │   ├── SKILL.md
-    │   └── README.md
+    │   └── references/
+    │       └── responsive-patterns.md
     ├── kurasi-qa-auto-suite/
     │   ├── SKILL.md
     │   └── references/
     │       ├── feature-coverage-matrix-template.md
     │       ├── qa-report-template.md
+    │       ├── scope-and-strategy.md
+    │       ├── test-execution.md
+    │       ├── ui-audit.md
+    │       ├── ui-dom-audit-playwright-example.md
     │       ├── ui-element-inventory-template.md
     │       ├── ui-interaction-matrix-template.md
-    │       ├── ui-visual-audit-template.md
     │       ├── ui-style-script-inventory-template.md
-    │       └── ui-dom-audit-playwright-example.md
-    └── kurasi-laravel/
+    │       └── ui-visual-audit-template.md
+    └── kurasi-ui/
         ├── SKILL.md
         └── references/
-            └── laravel-tailwind-frontend.md
+            ├── component-catalog.md
+            ├── context-designed-component-craft.md
+            ├── dashboard-and-enterprise-application-design.md
+            ├── implementation-checks.md
+            ├── landing-page-and-marketing-site-design.md
+            ├── micro-interactions.md
+            ├── tailwind-and-libraries.md
+            ├── visual-craft-and-component-design.md
+            └── visual-direction.md
 ```
 
-The Human and QA skill directories contain additional reference files. See the
-actual repository tree for the complete list.
+Keep each specialist’s references beside its entry point. Follow the linked procedures for the task at hand.
 
 ## 9. Author, maintenance, and contribution
 
@@ -934,9 +965,10 @@ floor khusus untuk application shell, hierarki informasi, kepadatan data, dan
 komposisi modul. Landing page memiliki quality floor tersendiri untuk
 positioning, hero, alur narasi, media, bukti, dan konversi. Card, form, tabel,
 navigasi, serta elemen lain harus memiliki anatomi yang dirancang sesuai fungsi
-dan konteksnya, bukan pola generik yang diulang. Frontend Laravel baru
-mengutamakan Tailwind CSS stabil terbaru yang kompatibel ketika proyek belum
-memiliki styling stack.
+dan konteksnya, bukan pola generik yang diulang. Kurasi mempertimbangkan Tailwind CSS dan pustaka komponen di setiap
+proyek web. Tailwind menjadi pilihan awal untuk antarmuka web baru yang
+kompatibel dan belum memiliki sistem styling. Proyek yang sudah berjalan
+tetap menggunakan sistem yang sesuai dengan kebutuhannya.
 
 ## 2. Hal yang bukan bagian dari Kurasi
 
@@ -962,7 +994,7 @@ Repository ini menyediakan sembilan skill yang dapat diinstal secara terpisah.
 | Skill | Tanggung jawab | Gunakan untuk |
 |---|---|---|
 | [`kurasi`](skills/kurasi/SKILL.md) | Alur kerja utama, arah desain, pengujian tujuan, tingkat kualitas, dan delivery gate untuk pekerjaan antarmuka. | Merencanakan, membangun, mengubah, atau meninjau website, web app, dashboard, dan antarmuka produk. |
-| [`kurasi-ui`](skills/kurasi-ui/SKILL.md) | Art direction UI/UX, komposisi halaman, anatomi komponen custom, sistem brand, motion, serta standar dashboard dan landing page yang terpisah. | Membuat antarmuka produk, aplikasi enterprise, dan website marketing profesional yang khas dengan bukti visual hasil render. |
+| [`kurasi-ui`](skills/kurasi-ui/SKILL.md) | Arah visual, pemilihan Tailwind CSS dan pustaka, desain komponen, animasi, serta pemeriksaan dashboard dan landing page setelah dirender. | Membuat antarmuka produk, aplikasi enterprise, dan website marketing profesional yang khas dengan bukti visual hasil render. |
 | [`kurasi-layoutmobile`](skills/kurasi-layoutmobile/SKILL.md) | Komposisi responsif, breakpoint berdasarkan konten, reflow, interaksi sentuh, navigasi mobile, dan overflow. | Menyesuaikan antarmuka untuk ponsel, tablet, laptop, dan desktop. |
 | [`kurasi-human`](skills/kurasi-human/SKILL.md) | Aksesibilitas dan interaksi manusia, termasuk WCAG, keyboard, focus, semantik, form, motion, zoom, dan contrast checker. | Membuat atau mengaudit interaksi dan konten yang aksesibel. |
 | [`kurasi-copywriting`](skills/kurasi-copywriting/SKILL.md) | Voice produk, microcopy UI, pesan produk, lokalisasi, CTA, klaim faktual, dan kualitas tulisan. | Menulis atau menyunting copy produk, landing page, label, pesan, serta teks untuk pengguna. |
@@ -1056,6 +1088,18 @@ Pill yang diganti menjadi badge kotak, atau card rounded yang diganti menjadi re
 2. Periksa hasil render, lalu sempurnakan typography, komposisi, surface language, anatomy komponen, media, motion, dan detail responsive.
 
 Gunakan reference bersama [`visual-craft-and-component-design.md`](skills/kurasi-ui/references/visual-craft-and-component-design.md). Jika browser tidak dapat dijalankan, laporkan kualitas visual sebagai `NOT VERIFIED`, bukan mengklaim halaman sudah polished.
+
+### 3.4. Memilih teknologi dan arah visual
+
+- **R-52.** Periksa framework, berkas CSS utama, lockfile, komponen dan tema yang sudah ada. Untuk proyek web baru, pertimbangkan Tailwind sebelum menulis utilitas CSS sendiri. Pilih pustaka yang membantu interaksi kompleks dan aksesibilitas. [Panduan implementasi](skills/kurasi-ui/references/tailwind-and-libraries.md) membahas Vite, PostCSS, Tailwind v3 dan v4, React, Vue, Svelte, Angular, Laravel, serta proyek dengan batasan khusus.
+- **R-53.** Tentukan keputusan pengguna dan informasi yang membantunya. Jika desain masih terbuka, bandingkan dua susunan yang menonjolkan informasi atau interaksi berbeda. Uji satu bagian yang berfungsi sebelum menerapkan polanya ke bagian lain. Lihat [contoh arah visual](skills/kurasi-ui/references/visual-direction.md).
+- **R-54.** Tandai contoh yang ingin dihindari. Periksa hasil render dan jalankan tindakan utama. Bandingkan pada lebar, data, dan kondisi yang sama. Perbaiki masalah yang terlihat lalu uji kembali. Jangan memberi skor visual tanpa bukti tampilan.
+
+**Contoh permintaan**
+
+> Pakai Kurasi mode during. Rancang ulang tampilan pemantauan ujian agar pengawas bisa menemukan sesi bermasalah, membuka detail, lalu kembali tanpa kehilangan filter. Gambar terlampir menunjukkan masalah yang ingin diperbaiki. Pertahankan label simulasi dan sistem UI yang ada. Sertakan bukti tampilan ponsel dan desktop.
+
+**Pembaruan manual.** Ganti folder skill secara utuh, termasuk `references/`. Rincian R-01 sampai R-51 kini ada di [referensi inti](skills/kurasi/references/rules.md). Kesembilan nama skill tetap sama. Instalasi Kurasi tidak memasang paket apa pun ke aplikasi Anda.
 
 ## 4. Instalasi
 
@@ -1649,52 +1693,70 @@ kurasi/
 ├── build-kurasi-landing.md
 ├── scenario-test.md
 └── skills/
-    ├── kurasi/SKILL.md
-    ├── kurasi-ui/
+    ├── kurasi/
     │   ├── SKILL.md
     │   └── references/
-    │       ├── context-designed-component-craft.md
-    │       ├── dashboard-and-enterprise-application-design.md
-    │       ├── landing-page-and-marketing-site-design.md
-    │       ├── micro-interactions.md
-    │       └── visual-craft-and-component-design.md
-    ├── kurasi-layoutmobile/SKILL.md
-    ├── kurasi-human/
-    │   ├── SKILL.md
+    │       ├── design-diagnostics.md
+    │       └── rules.md
+    ├── kurasi-code-comments/
     │   ├── README.md
+    │   └── SKILL.md
+    ├── kurasi-copywriting/
+    │   └── SKILL.md
+    ├── kurasi-docs-writer/
+    │   ├── SKILL.md
+    │   └── references/
+    │       └── style-guide.md
+    ├── kurasi-human/
     │   ├── contrast-check.py
     │   ├── contrast_core.py
-    │   ├── mcp_server.py
-    │   ├── requirements-mcp.txt
     │   ├── LICENSE-accessibility-reference
+    │   ├── mcp_server.py
+    │   ├── README.md
+    │   ├── requirements-mcp.txt
+    │   ├── SKILL.md
     │   └── references/
     │       ├── A11Y-PATTERNS.md
     │       └── WCAG.md
-    ├── kurasi-copywriting/SKILL.md
-    ├── kurasi-docs-writer/
+    ├── kurasi-laravel/
     │   ├── SKILL.md
-    │   └── references/style-guide.md
-    ├── kurasi-code-comments/
+    │   └── references/
+    │       ├── application-architecture.md
+    │       ├── data-and-services.md
+    │       ├── laravel-tailwind-frontend.md
+    │       └── testing-and-delivery.md
+    ├── kurasi-layoutmobile/
     │   ├── SKILL.md
-    │   └── README.md
+    │   └── references/
+    │       └── responsive-patterns.md
     ├── kurasi-qa-auto-suite/
     │   ├── SKILL.md
     │   └── references/
     │       ├── feature-coverage-matrix-template.md
     │       ├── qa-report-template.md
+    │       ├── scope-and-strategy.md
+    │       ├── test-execution.md
+    │       ├── ui-audit.md
+    │       ├── ui-dom-audit-playwright-example.md
     │       ├── ui-element-inventory-template.md
     │       ├── ui-interaction-matrix-template.md
-    │       ├── ui-visual-audit-template.md
     │       ├── ui-style-script-inventory-template.md
-    │       └── ui-dom-audit-playwright-example.md
-    └── kurasi-laravel/
+    │       └── ui-visual-audit-template.md
+    └── kurasi-ui/
         ├── SKILL.md
         └── references/
-            └── laravel-tailwind-frontend.md
+            ├── component-catalog.md
+            ├── context-designed-component-craft.md
+            ├── dashboard-and-enterprise-application-design.md
+            ├── implementation-checks.md
+            ├── landing-page-and-marketing-site-design.md
+            ├── micro-interactions.md
+            ├── tailwind-and-libraries.md
+            ├── visual-craft-and-component-design.md
+            └── visual-direction.md
 ```
 
-Folder Human dan QA memiliki file referensi tambahan. Lihat struktur repository
-aktual untuk daftar lengkapnya.
+Simpan referensi setiap skill bersama berkas utamanya. Buka panduan yang sesuai dengan tugas yang sedang dikerjakan.
 
 ## 9. Author, pemeliharaan, dan kontribusi
 

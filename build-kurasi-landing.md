@@ -29,6 +29,12 @@ Jangan mengklaim Kurasi otomatis menjamin software bebas bug, aman, aksesibel, a
 
 ---
 
+### Keputusan yang berlaku untuk semua varian
+
+Tentukan stack dasar sekali sebelum membandingkan varian. Untuk web baru tanpa sistem styling, prioritaskan Tailwind CSS bila kompatibel. Pertahankan stack yang sudah mapan dan batasan tanpa build. Pertimbangkan pustaka komponen yang sesuai untuk interaksi kompleks. Catat keputusan dan gunakan versi, aset, data, serta batasan yang sama pada kedua sisi perbandingan.
+
+Pisahkan contoh yang perlu dihindari dari acuan yang ingin dicapai. Periksa apakah pengunjung dapat memilih skill dan menemukan perintah yang sesuai. Tolak teks instruksi yang masih tampil, bingkai aset kosong, dan pengulangan dua kolom yang mengaburkan alur. Tinjau hasil render dan jalankan aksi utama pada setiap varian. Jangan memuat panduan khusus milik varian lain.
+
 ## 1. Skill loading dan aturan eksperimen per kategori
 
 **Jangan memuat seluruh skill Kurasi untuk semua varian.** Tujuan folder kategori adalah membandingkan kontribusi skill tertentu. Setiap varian harus dibuat dalam konteks yang terisolasi dan hanya memuat skill yang ditentukan pada matriks.

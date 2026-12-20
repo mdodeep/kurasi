@@ -35,6 +35,16 @@
 | Responsive behavior | [criterion] | [observation] | NOT INSPECTED | [artifact] |
 | Affordance and feedback | [criterion] | [observation] | NOT INSPECTED | [artifact] |
 
+## Product-specific review
+
+Use one row per route, viewport and meaningful state. Record the user's task, including the next action or decision. Do not enter a score for a missing render. Link to actual evidence, mark screenshots of unwanted designs as negative examples, and distinguish a proposed fix from a verified result.
+
+| Route / viewport / state | Task and leading object | Specific defect to avoid | Observed impact | Baseline → revised evidence | Retest / status |
+|---|---|---|---|---|---|
+| [screen / width / state] | [decision and action] | [brief or observed issue] | [what was clear or difficult] | [same data and theme] | NOT INSPECTED |
+
+Check a full page for interchangeable section layouts, author instructions presented as copy, a dominant but empty media frame, or repeated equal-weight modules that hide the next decision. Review the first viewport at real size. If a pattern supports the task, record why. Keep measured defects separate from subjective preference.
+
 ## Dashboard / enterprise shell review (complete when applicable)
 
 | Area | Expected criterion | Observed result | Status | Evidence / viewport |
@@ -135,4 +145,4 @@ Use one or more categories:
 - Items blocked or not inspected:
 - Highest severity finding:
 - Remaining limitations:
-- Overall UI result: `PASS / PASS WITH LIMITATIONS / FAIL / BLOCKED`
+- Overall UI result: `PASS / FAIL / PARTIAL / BLOCKED / NOT INSPECTED / N/A`

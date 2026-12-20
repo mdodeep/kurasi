@@ -1,1 +1,1 @@
-Nine modular AI agent skills for professional product UI/UX, enterprise dashboards, distinctive landing pages, context-designed components, responsive design, accessibility, copywriting, documentation, code quality, Tailwind-first Laravel frontends, and evidence-based QA/QC.
+Nine AI agent skills for product UI/UX, Tailwind CSS and component selection, responsive layouts, accessibility, copywriting, documentation, code comments, Laravel and evidence-based QA.

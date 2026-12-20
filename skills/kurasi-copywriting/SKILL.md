@@ -1,6 +1,6 @@
 ---
 name: kurasi-copywriting
-description: "Writing and content design skill for Kurasi. Use when drafting, editing, reviewing, or localizing product copy, UI text, landing pages, CTAs, and other reader-facing prose. For technical documentation structure, source verification, and maintenance, use `kurasi-docs-writer`; use this skill alongside it only when the documentation also needs copy, voice, or localization editing."
+description: "Draft, edit, localize or audit UI text, CTAs, product copy, onboarding and marketing pages. Use for replacing generic template language, writing meaningful interaction states and checking claims. Pair with kurasi-docs-writer for documentation structure."
 allowed-tools: Read Write Edit Glob Grep
 license: MIT
 metadata:
@@ -193,6 +193,19 @@ Watch for clusters of these patterns:
 
 UI copy is part of the interaction model. Every label and message must correspond to a real control, state, action, or policy. Keep it concise, but never so short that users cannot understand the result.
 
+### Write from the action and the available evidence
+
+Before fitting words into a library example, identify the audience, object, action, outcome and evidence. Remove sample names, placeholder headings, template instructions, demo toasts and unsupported promises. Preserve explicitly requested templates and label simulations. Prefer an honest omission or an actionable empty state when proof is unavailable.
+
+| Situation | Avoid | Example when supported by the product |
+|---|---|---|
+| Studio availability | “Solusi terbaik untuk kebutuhan Anda” | “Pilih waktu sewa studio” with “Lihat jadwal” linking to real availability |
+| Exam supervision | “Ringkasan lengkap” and repeated “Kelola” buttons | “Sesi perlu ditinjau” and “Tinjau sesi” with the session name in the accessible name |
+| A skills catalog | “Lebih produktif tanpa batas” | “Pilih skill sesuai tugas” with “Salin perintah instalasi” when copying actually works |
+| Clipboard failure | “Berhasil disalin” before confirmation | “Pilih teks perintah, lalu salin secara manual.” Keep the command selectable. |
+
+Use examples only for matching behavior. Review the page without the logo. If another industry could use all the headings unchanged, rewrite around the actual decision and proof. Check the longest localized labels, validation and loading states inside the rendered controls. Do not shorten away the object or outcome merely to fit a default button.
+
 ### Labels and terminology
 
 - Use the same term for the same entity or action across navigation, headings, forms, tables, filters, notifications, and reports.
@@ -307,8 +320,6 @@ UI text must not be added merely to fill visual space or create the appearance o
 - Prefer direct, useful wording over ornamental phrases such as `A smarter way to...`, `Designed for modern teams`, or generic section introductions.
 - Keep labels short enough for the component and viewport, but do not abbreviate critical meanings merely to preserve a visual layout.
 - Coordinate with `kurasi-ui` so copy density, line breaks, labels, buttons, and hierarchy fit the actual composition.
-
-### Dates, numbers, currency, and units
 
 ### Dates, numbers, currency, and units
 

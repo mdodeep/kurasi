@@ -24,6 +24,10 @@ When the user supplies a polished dashboard screenshot:
 
 A visual reference is evidence of the requested craft level. It is not permission to invent missing product facts or to ignore the target application's real constraints.
 
+### When the dashboard is a negative example
+
+Identify which element steals attention from the operator's decision. Reconcile the chart, counters and list against the same data before assigning space. If a count needs action, take the user to its filtered records and preserve context on return. When the table answers the same question as the chart, keep the representation that supports the task best. Keep required warnings and distinguish stale or missing data from zero. Inspect both a busy and quiet state. See [the exam supervision exercise](visual-direction.md).
+
 ## 3. Design the complete application shell
 
 For applications with several modules or frequent daily use, treat the shell as a designed product surface rather than incidental scaffolding.

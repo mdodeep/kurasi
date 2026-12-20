@@ -29,6 +29,10 @@ For each substantial or repeated component family, record:
 
 Do not build a large component catalogue before understanding the product screens. Inventory actual UI and user journeys first; then define shared primitives and authored variants.
 
+### Start with reliable behavior
+
+Apply [the library selection guide](tailwind-and-libraries.md). Inspect the rendered HTML and public API of an existing native or library control. Preserve its state machine, keyboard semantics and focus management. Customize hierarchy, size, spacing, typography, slots, labels, icons and responsive variants around the real job. For example, a schedule option should expose its time range and availability to assistive technology even if the visual treatment uses a compact timeline. Recheck keyboard and touch after wrapping or restyling.
+
 ## 3. Cards and content surfaces
 
 A card is a content composition, not a default wrapper. Choose its anatomy from the content and task. Possible treatments include:

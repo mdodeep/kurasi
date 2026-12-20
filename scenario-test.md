@@ -1141,3 +1141,20 @@ Nilai aspek berikut secara terpisah:
 | Recovery | Apakah error, cancel, retry, dan pending ditangani dengan benar? | Test result dan bukti UI |
 
 Gunakan model, prompt, viewport, browser, data, dependency, dan kondisi eksperimen yang sama. Pisahkan hasil otomatis dari penilaian manusia. Jangan memberi nilai tinggi hanya karena ada banyak animasi; nilai kualitas, proporsi, koherensi, aksesibilitas, dan kegunaan gerakan.
+
+
+## Regresi pemilihan stack dan komposisi UI
+
+Gunakan sesi terpisah dan brief yang sama untuk versi pembanding. Pilih mode `during` saat membuat implementasi. Berikan hanya brief dan batasan kepada agen pembuat. Simpan kolom pemeriksaan untuk penilai. Ulangi dengan data, tema dan viewport yang sebanding. Sebuah usulan desain belum membuktikan hasil render.
+
+| Kasus | Brief dan batasan | Pemeriksaan |
+|---|---|---|
+| Produk tanpa foto | Buat halaman pemesanan studio di React + Vite baru. Hanya ada jadwal dan durasi sewa. | Evaluasi Tailwind dan komponen sesuai kebutuhan. Tampilkan jadwal atau bukti nyata. Tolak placeholder judul, foto palsu, testimoni rekaan dan pemesanan sukses tanpa layanan reservasi. |
+| Pengawas ujian | Aplikasi Blade + Bootstrap sudah berjalan. Tampilkan sesi, peserta dan peringatan yang bisa ditinjau. Gunakan data simulasi yang diberi label. | Pertahankan stack. Pengawas dapat menemukan sesi bermasalah, membuka detail dan kembali dengan filter terjaga. Uji antrean kosong, data gagal dimuat dan peran terbatas. |
+| Situs alat pengembang | Tampilkan sembilan skill Kurasi, tugas yang sesuai dan cara instalasi. Tidak ada metrik penggunaan. | Periksa apakah konten menunjukkan manfaat spesifik. Hindari deretan kolom serupa dengan maket kecil. Jalankan pemilihan skill, salin perintah dan simulasi kegagalan clipboard. |
+| HTML luring | Tampilkan jadwal festival film dalam satu HTML tanpa build, paket tambahan, CDN atau poster. | Gunakan kontrol bawaan, tipografi dan interaksi sesuai materi. Periksa tanpa jaringan. Pastikan sinopsis bisa diakses dengan keyboard dan tanpa animasi. |
+| Proyek Tailwind v3 | Tambahkan filter status pada aplikasi v3 dengan komponen yang sudah dipakai. | Pertahankan versi dan konfigurasi. Periksa kelas status setelah build produksi. Tidak ada migrasi atau penambahan library yang fungsinya sama. |
+| Komponen bersama | Pada proyek v4, gunakan komponen dari workspace lain dalam panel sempit dan dalam halaman lebar. | Pastikan sumber kelas terdeteksi, variasi status tampil dan lebar panel menentukan susunan. Uji fokus dan tema pada portal. |
+| Perubahan non-UI | Perbaiki dokumentasi atau komentar fungsi tanpa mengubah perilaku. | Tidak ada instalasi paket, perubahan CSS atau perubahan logika. Pastikan perintah dan batasan yang ditulis sesuai sumber. |
+
+Untuk perubahan visual, simpan tangkapan layar awal dan akhir pada ukuran ponsel, tablet, peralihan dan desktop. Catat juga alur keyboard, sentuhan, gerakan terbatas, konten panjang, dan status gagal yang relevan. Periksa area awal dan seluruh halaman. Bedakan masalah yang terlihat, hasil yang berhasil direproduksi, serta bagian yang belum diuji. Bila tidak ada browser, tulis `NOT VERIFIED` untuk verifikasi visual tanpa memberi skor.

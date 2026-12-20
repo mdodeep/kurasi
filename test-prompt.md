@@ -123,13 +123,15 @@ here or verified in the repository.
    structure matches a generic template.
 5. If the repository has no existing frontend application, do not modify or
    relocate the `skills/` content. Create the landing page in a clearly named
-   `website/` directory. Prefer a simple, maintainable implementation using the
-   least complex suitable stack; use semantic HTML, CSS, and lightweight
-   JavaScript if no framework is already established. Do not add a large
-   framework without a concrete reason.
+   `website/` directory. Prefer Tailwind CSS when a compatible build is possible
+   and no styling layer exists. Use semantic HTML and lightweight behavior.
+   Evaluate accessible primitives where they help. Preserve a no-build or
+   no-dependency constraint and avoid unnecessary runtimes.
 6. Before implementation, provide a concise plan and state the design direction
    you intend to use. If a material requirement is missing, ask one focused
    question; otherwise proceed with clearly stated assumptions.
+
+First classify references by their purpose. For an open composition, compare two ways of explaining what Kurasi changes using real repository content. Choose one. Build a meaningful example with an actual interaction, then review phone and desktop renders. Check that the product is identifiable beyond the title. A generic hero with a small mockup followed by repeated split sections, author instructions or empty proof panels fails the finished-page brief. Report the styling and component choices, observed improvement and any checks that could not run.
 
 ### 3.1. Inspect chat attachments and media-specific instructions
 

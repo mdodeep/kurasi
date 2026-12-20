@@ -37,8 +37,6 @@ For visual customization beyond motion, read `visual-craft-and-component-design.
 
 ## 3. Shared state vocabulary
 
-## 3. Shared state vocabulary
-
 Use the states that apply to a control. Do not manufacture every state for every element.
 
 | State | Meaning | Typical visual/behavioral response |
@@ -118,6 +116,12 @@ These are common patterns, not a requirement to animate every component.
 - Make cancellation and retry behavior explicit where supported.
 - Avoid announcing every decorative transition to assistive technology. Announce meaningful status changes at an appropriate urgency.
 
+### Choose one owner for each transition
+
+Use the existing kit's state attributes and CSS transitions for simple states. Tailwind projects can use `motion-safe:transition-colors` for optional effects. For coordinated layout or exit transitions, evaluate an appropriate library such as Motion for the installed runtime. In React, [useReducedMotion](https://motion.dev/docs/react-use-reduced-motion) can select a lower-motion path. Keep the actual state change independent of animation completion. Do not let two libraries animate the same transform.
+
+Test rapid open–close–open, interrupted navigation and reduced motion. Cancel old work, prevent double submissions and leave the latest state actionable. Prefer native disabled behavior when appropriate. When using `aria-disabled`, also guard activation in the event logic.
+
 ## 7. CSS implementation example
 
 This example demonstrates a coherent button interaction. Adapt names and tokens to the project's existing system.
@@ -131,13 +135,13 @@ This example demonstrates a coherent button interaction. Adapt names and tokens 
     box-shadow var(--motion-fast) var(--ease-standard);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .button:not(:disabled):hover {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .button:where(:not(:disabled, [aria-disabled="true"])):hover {
     transform: translateY(-1px);
   }
 }
 
-.button:not(:disabled):active {
+.button:where(:not(:disabled, [aria-disabled="true"])):active {
   transform: translateY(0) scale(0.985);
 }
 
@@ -155,6 +159,9 @@ This example demonstrates a coherent button interaction. Adapt names and tokens 
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
+  }
+  .button:active {
+    transform: none;
   }
 }
 ```

@@ -1,6 +1,32 @@
 # Changelog
 
-## Unreleased — Landing-page craft and context-designed component overhaul
+## Unreleased — Product-specific UI and Tailwind CSS across web stacks
+
+### Added
+
+- R-52 guides Tailwind CSS and component library decisions across web stacks, including projects with existing styles or no build step.
+- R-53 compares distinct layout options for open briefs and starts with the most important user decision.
+- R-54 checks the rendered result against the brief, including examples the user wants to avoid.
+- Added seven regression scenarios covering landing pages, an exam dashboard, offline HTML, Tailwind v3 and v4, and non-UI work.
+
+### Changed
+
+- Updated all nine skills. Moved detailed procedures into focused references and refreshed the English and Indonesian documentation.
+- Replaced project-specific package lists with selection guidance for accessible primitives, icons, tables, charts and motion.
+- Extended QA templates to record the styling decision, production behavior, visible changes and retest evidence.
+
+### Fixed
+
+- Corrected reversed pass conditions in the delivery checklist.
+- Clarified how to handle placeholder copy, repeated page sections, competing dashboard panels and missing browser evidence.
+
+### Compatibility and upgrade
+
+- All nine skill names remain unchanged. Existing CSS stacks stay in place unless a migration is authorized. No UI dependency is installed automatically.
+- For manual updates, replace each complete skill folder, including its `references/` directory. Keep any local customizations separately.
+- The MIT license and existing third-party notices are preserved.
+
+## v1.1.0 — Landing-page craft and context-designed component overhaul
 
 ### Added
 
@@ -24,30 +50,34 @@
 - Tailwind-first preference for new Laravel frontends without an established styling stack; no silent migration of existing stacks.
 - The existing dashboard quality gate, anti-boxification rules, accessibility guidance, motion system, and truthful-data requirements.
 
-## Unreleased — Dashboard craft floor and Laravel Tailwind-first guidance
+## Earlier development notes
 
-### Added
+These entries preserve the original development history. The earlier draft labels do not identify published tags.
+
+### Dashboard craft floor and Laravel Tailwind-first guidance
+
+#### Added
 
 - Added `skills/kurasi-ui/references/dashboard-and-enterprise-application-design.md` as a mandatory quality reference for substantial dashboards, admin panels, ERP/SIM systems, role-based portals, and data-heavy applications.
 - Added a dashboard scorecard and explicit rejection tests for repeated low-information panels, generic module-tile walls, weak application shells, and surface-only redesigns.
 - Added `skills/kurasi-laravel/references/laravel-tailwind-frontend.md` with a Tailwind-first preference for new Laravel frontends, version verification, Laravel/Vite setup, and stack-compatible component selection.
 - Added dashboard-specific QA evidence fields and a controlled dashboard quality scenario.
 
-### Changed
+#### Changed
 
 - Strengthened the Kurasi core with R-49, requiring substantial admin/dashboard work to pass a rendered, evidence-based craft floor.
 - Strengthened `kurasi-ui` and `kurasi-layoutmobile` with explicit application-shell, first-viewport hierarchy, information-density, module-anatomy, and responsive enterprise-layout requirements.
 - Updated `kurasi-laravel` to prefer current stable Tailwind CSS for new Laravel UI work while preserving established project stacks and prohibiting silent migrations.
 - Updated QA criteria so visual quality is assessed separately from functional correctness and dashboard craft cannot be inferred from DOM inspection or a successful build.
 
-### Preserved
+#### Preserved
 
 - All nine skill names, author metadata (`mdodeep`), existing skill responsibilities, license terms, and third-party notices.
 - Existing project conventions and compatibility-first guidance; Tailwind-first applies to new Laravel frontends without an established styling system.
 
-## Unreleased / v11.0.0 — Visual craft and anti-boxification overhaul
+### Visual craft and anti-boxification overhaul
 
-### Added
+#### Added
 
 - Shared `kurasi-ui/references/visual-craft-and-component-design.md` with product-specific visual craft, custom component treatment, composition grammar, anti-boxification checks, visual refinement workflow, and scorecard.
 - Core rules R-45 through R-48 for non-superficial customization, product-specific visual language, anti-boxification, and rendered visual verification.
@@ -56,7 +86,7 @@
 - Documentation guidance against unnecessary callouts and boxed sections.
 - QA audit criteria for distinguishing structural redesign from color/radius/badge-only reskins.
 
-### Changed
+#### Changed
 
 - Strengthened `kurasi-ui` to require meaningful customization of composition, typography, component anatomy, surfaces, media treatment, interaction, motion, and responsive behavior when the brief requests elevated visual quality.
 - Clarified that a coherent design system must not force every component into the same shape or container.
@@ -64,13 +94,13 @@
 - Updated Human, Copywriting, Docs Writer, QA Auto Suite, and Laravel to follow the same cross-skill visual principles within their respective responsibilities.
 - Expanded the bilingual README with the custom visual craft standard and an additional practical tutorial.
 
-### Preserved
+#### Preserved
 
 - All nine skill names and their `mdodeep` author metadata.
 - Existing dependency policy, micro-interaction contract, accessibility guidance, Laravel engineering rules, and evidence-based QA model.
 - Existing third-party license and attribution notices.
 
-## Unreleased: micro-interaction system and enterprise Laravel guidance
+### micro-interaction system and enterprise Laravel guidance
 
 - Added a shared micro-interaction and motion reference for component feedback, timing/easing tokens, async states, recovery behavior, reduced motion, and testing.
 - Updated the Kurasi core with R-44 so meaningful controls provide prompt, truthful, consistent feedback across visual, application, and accessible states.
@@ -80,14 +110,14 @@
 - Updated the general design guide, landing-page prompts, scenario tests, bilingual README, metadata, and contribution guidance to use one consistent interaction vocabulary.
 
 
-## Unreleased: Laravel engineering skill
+### Laravel engineering skill
 
 - Added `kurasi-laravel` for version-aware Laravel application architecture, implementation, database, Eloquent, authorization, security, APIs, queues, testing, performance, refactoring, and deployment.
 - Added Laravel-first, complexity-aware guidance that discourages unnecessary repositories, service layers, DTOs, packages, and premature architecture.
 - Added practical examples for routes, Form Requests, controllers, models, policies, migrations, transactional Actions, API Resources, and Pest feature tests.
 - Updated the bilingual README, installation examples, repository metadata, landing-page prompt, and skill scenario tests to include the ninth skill.
 
-## Unreleased: visual craft overhaul
+### visual craft overhaul
 
 - Clarified that anti-slop does not mean sterile minimalism, static pages, or default component-library styling.
 - Added core rules for perceptible visual craft, requested motion, and fair before/after comparisons.
@@ -98,4 +128,3 @@
 - Clarified code-comment guidance around documentation depth and docblock completeness.
 - Expanded QA Auto Suite with an evidence-led visual craft rubric, motion review, and fair before/after comparison protocol.
 - Updated `design.md`, `test-prompt.md`, `build-kurasi-landing.md`, `scenario-test.md`, and README references.
-

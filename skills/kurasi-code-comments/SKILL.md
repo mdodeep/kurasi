@@ -1,6 +1,6 @@
 ---
 name: kurasi-code-comments
-description: "Write, review, update, or remove source-code comments, docblocks, docstrings, API documentation comments, TODO/FIXME notes, and tool directives. Preserve executable behavior and project conventions. Use when a task concerns comments or inline code documentation; do not use for general technical documentation, API-reference generation, or code changes unrelated to comments."
+description: "Write, review or remove inline code comments, docblocks, docstrings, tooling directives and TODOs. Preserve executable behavior, licenses and generated-code boundaries. Use for non-obvious UI integration constraints and other source comments. Route standalone guides to kurasi-docs-writer."
 license: MIT
 metadata:
   author: mdodeep
@@ -348,6 +348,24 @@ Do not add comments such as `// Animate the button on hover` above an obvious CS
 For a reusable interaction hook, public component, or state machine, document its contract when useful: accepted inputs, emitted states/events, cleanup requirements, cancellation semantics, side effects, error behavior, and accessibility guarantees. Do not mechanically add every possible JSDoc/PHPDoc tag when the type signature and implementation already make the contract clear.
 
 The executable behavior remains outside this skill's editing scope. Unless the user explicitly changes the scope, modify comments only and verify that functional code is unchanged.
+
+### 6.10 Utility CSS, headless components and generated source
+
+Comment only an invariant a future editor could reasonably break. Confirm it in configuration, code, a test or a documented upstream constraint. Prefer a descriptive name when that is enough.
+
+- Explain why complete class strings must stay in a mapping when a compiler scans source text. Avoid narrating each spacing, color or breakpoint utility.
+- For portal roots, hydration, controlled state or focus restoration, name the specific failure avoided. Verify that the library version and local wrapper still require the workaround. Include a removal condition for temporary workarounds.
+- Keep tool-recognized comments, attribution and generation markers intact. For generated code, locate its maintained source. Avoid edits that will disappear on regeneration.
+- In a comments-only task, leave imports, CSS directives, class maps, dependencies and focus behavior unchanged. Flag a discovered bug separately.
+
+Example if the build actually scans this map for utilities:
+
+```ts
+// Keep complete class names here so the production scanner sees every status.
+const tone = { pending: "text-amber-900", approved: "text-emerald-800" }
+```
+
+Check the resulting diff for changed tokens outside comments and unintended changes to documentation generators, conditional compilation or test directives.
 
 ## 7. What must be preserved
 

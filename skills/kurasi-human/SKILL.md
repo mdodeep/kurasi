@@ -1,6 +1,6 @@
 ---
 name: kurasi-human
-description: "Human-centered accessibility and interaction skill for Kurasi. Use when building, editing, or auditing interfaces for contrast, keyboard and screen-reader operation, focus, forms, states, zoom, motion, and input alternatives. Load with the Kurasi core and relevant UI/layout skills."
+description: "Review and implement accessible UI and library components. Use for keyboard and screen readers, focus, contrast, forced colors, zoom, forms, reduced motion, input alternatives and status updates across themes."
 allowed-tools: Read Write Edit Glob Grep Bash(python *) Bash(python3 *)
 license: MIT
 metadata:
@@ -35,6 +35,20 @@ Before changing code:
 6. Re-run the same checks and test the affected flow with keyboard and touch/pointer input. Record what was actually tested and what could not be tested.
 
 When live browser or assistive-technology tools are unavailable, state the limitation and perform the strongest code-level review possible. Never claim a screen-reader, keyboard, zoom, or contrast test passed unless it was actually performed or computed.
+
+### Verify the composed component
+
+A library's accessibility statement covers only its tested usage. Exercise the actual wrapper with the product theme, utility classes and application data. For each changed pattern, record the input, expected result, observed result and evidence.
+
+| Pattern | Check after customization |
+|---|---|
+| Trigger composed with a link or button | Inspect the rendered element for nested controls, duplicated tab stops, lost event handlers, missing names and suppressed focus rings. Keep one interactive control per action. |
+| Modal dialog or sheet | Confirm an accessible name, deliberate initial focus, contained tab order while modal, a reachable close action, Escape handling and a logical return target. Check background isolation and portal colors in every supported theme. |
+| Combobox or menu | Test arrows, selection, Escape, a long label, no results and return to the invoking control. Preserve the primitive's focus model and semantics. |
+| Styled tabs, filters or charts | Expose selection beyond hue. Give charts equivalent readable values and a keyboard path to interactive details. Check forced colors and zoom. |
+| Pending and error feedback | Prevent duplicate announcements from a library toast and a live region. Preserve field associations after rerender. Test reduced motion during the change. |
+
+For Tailwind, inspect computed `focus-visible`, disabled, selected and dark-theme styles after class merging and CSS resets. A utility name does not establish contrast. Test resolved foreground/background pairs over real surfaces. Use [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) for the appropriate interaction model and WCAG for conformance. Report screen-reader operation as unverified if no screen-reader test ran.
 
 ## 3. Color contrast and visual perception
 

@@ -11,7 +11,7 @@ This is a preference for new work, not permission to replace a project's existin
 Decision order:
 
 1. Keep a coherent existing Tailwind installation and update it only when the task and compatibility allow.
-2. If the project already uses Bootstrap or another established CSS system, follow it for localized work unless the user requests a migration or the existing system is materially blocking the required result.
+2. If the project already uses Bootstrap or another established CSS system, follow it for localized work unless the user requests or approves a migration.
 3. If a new Laravel frontend has no established CSS framework, choose the latest stable Tailwind CSS release compatible with the project's Laravel, PHP, Node, Vite, and build-tool versions.
 4. Do not introduce Bootstrap into a greenfield Laravel frontend by habit when Tailwind is the better fit for the project.
 5. Do not add both Tailwind and Bootstrap as competing global systems without a deliberate migration/containment plan.
@@ -28,16 +28,16 @@ Never hardcode a version as "latest" without checking it at implementation time.
 - Review Node/Vite/PostCSS compatibility and the current lockfile before upgrading. Do not upgrade transitive packages blindly.
 - If the user explicitly asks for the latest stable release, report the exact version checked and the date checked.
 
-**Version snapshot:** on 2026-12-19, the npm registry reports Tailwind CSS `4.3.5` as the `latest` release; the `v3-lts` tag points to `3.4.19`. Re-check the registry and official docs before using these values in a later task; this snapshot is not a permanent pin.
+Record the actual package versions from the target workspace and lockfile. If registry access is unavailable, keep the installed versions and mark the latest release as unverified. See [the cross-stack guide](../../kurasi-ui/references/tailwind-and-libraries.md) if the UI specialist is installed.
 
 ## 3. Laravel + Vite setup for Tailwind CSS v4
 
 Use the official Tailwind CSS Laravel + Vite guide and adapt paths to the real repository. The typical v4 integration is:
 
-Install:
+For a compatible npm project explicitly targeting v4, run the following once if absent. Preserve existing locked versions and use the repository’s package manager.
 
 ```bash
-npm install tailwindcss @tailwindcss/vite
+npm install tailwindcss@4 @tailwindcss/vite@4
 ```
 
 Configure the Vite plugin in the existing `vite.config.js` or `vite.config.ts` without removing the Laravel Vite plugin or other required plugins:
@@ -85,9 +85,9 @@ Use the component layer that matches the installed frontend runtime; do not mix 
 - Inertia + Vue: use the existing Vue stack and shadcn-vue setup when present.
 - Another stack: preserve the project's actual integration and choose compatible primitives.
 
-For new Laravel applications, inspect the current official starter kits before scaffolding. Current Laravel 13 starter-kit documentation lists React with Inertia/React and shadcn/ui, Vue with Inertia/Vue and shadcn-vue, and Livewire with Flux UI; the starter kits use Tailwind CSS v4. These offerings can change, so check the installed version and current official documentation at task time.
+For new Laravel applications, check the official starter kits for the target release and inspect the generated stack before adding any packages. Verify licensing for premium components and confirm that the selected kit covers the required interaction.
 
-Do not install a component library merely to make the page look polished. If it is installed, audit its existing primitives, themes, and variants, then customize them. If it is not installed, decide whether the design complexity justifies it.
+Evaluate a compatible library for complex controls, consistent visual variants and accessible behavior. Prefer reuse over rebuilding. Check the actual interaction, license, bundle cost and maintenance burden before adding a dependency. Customize the visible hierarchy and feedback to the domain.
 
 ## 5. Build a real product UI on top of Tailwind
 

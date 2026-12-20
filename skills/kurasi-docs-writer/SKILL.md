@@ -1,6 +1,6 @@
 ---
 name: kurasi-docs-writer
-description: "Create, review, edit, and maintain accurate technical and product documentation. Use for README files, documentation sites, guides, tutorials, runbooks, changelogs, contribution guides, and Markdown content. Do not use for source-code comments, docblocks, docstrings, or automated API reference generation. Use `kurasi-code-comments` for comments embedded in source code."
+description: "Write or maintain README files, technical and product guides, setup instructions, changelogs, release notes and documentation sites. Verify commands, dependencies, design-system usage and examples against project sources. Use kurasi-code-comments for inline documentation."
 allowed-tools: Read Write Edit Glob Grep Bash
 license: MIT
 metadata:
@@ -260,6 +260,14 @@ Describe the symptom, likely cause, diagnostic check, safe resolution, and escal
 ### Changelog and release notes
 
 Use the project's existing format and versioning policy. Separate added, changed, fixed, deprecated, and removed behavior when relevant. State user-visible impact and required migration actions. Do not invent version numbers or release dates.
+
+### Document styling and component decisions when relevant
+
+- Identify the workspace, package manager, lockfile, CSS entry and actual renderer. Distinguish existing dependencies, proposed additions and optional examples. Keep setup separate from migration. A new Tailwind v4 example can break an established v3 project.
+- Verify the documented adapter against the project's build. State the styling source, reusable primitive, theme or variant API, and where to find the working example. For generated components record the source, local modifications and update process when known.
+- Describe user-visible changes through a task and observable outcome. For example, explain how an operator opens a flagged session and returns to the same filtered list. Include supported input methods and relevant empty/error behavior. Avoid release claims like “now premium” or “fully accessible”.
+- Distinguish tested builds, browser observations and untested instructions. Record the version and check date for volatile claims, link to official guidance and avoid hardcoding “latest”. Keep screenshots in sync with the released UI and redact private data.
+- For publication, keep the GitHub Desktop summary and body separate from repository About text. Use the actual changes and documented compatibility notes for the release title and notes. Leave unpublished work marked as a draft.
 
 ## 5. Accuracy and safety requirements
 

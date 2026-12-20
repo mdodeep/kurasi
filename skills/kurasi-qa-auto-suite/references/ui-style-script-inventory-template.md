@@ -14,6 +14,16 @@
 - Themes / viewport configurations:
 - Audit date:
 
+### Stack and component evidence
+
+| Area | Active version, owner and rationale | Production probe | Observed result / evidence | Status |
+|---|---|---|---|---|
+| Styling | [Tailwind major and adapter or existing system] | [entry, reset order, shared source, non-default variant] | [computed style and capture] | NOT INSPECTED |
+| Library primitive | [name, maintained wrapper, job] | [keyboard, portal theme, hydration or navigation] | [interaction trace] | NOT INSPECTED |
+| Motion or visualization | [library or native technique] | [reduced motion, readable equivalent] | [trace or alternative values] | NOT INSPECTED |
+
+Record N/A with a reason for non-applicable cases. A package listing alone is insufficient evidence.
+
 ## 2. Stylesheet and design-token source inventory
 
 | Style source ID | File / module | Style type | Build / import path | Tokens / variables defined | Screens / components affected | Parse / lint result | Status | Evidence |

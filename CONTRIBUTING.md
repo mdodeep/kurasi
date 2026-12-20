@@ -27,6 +27,8 @@ more accurate, actionable, consistent, and useful to coding agents.
   execution evidence, regression, and QA/QC reporting belong in
   `skills/kurasi-qa-auto-suite/`.
 
+Laravel-specific architecture, data access, frontend integration and runtime verification belong in `skills/kurasi-laravel/`. Shared styling and component choices belong in `skills/kurasi-ui/references/tailwind-and-libraries.md`. Keep the rule index in `skills/kurasi/SKILL.md` aligned with the full definitions. Preserve the relative paths when moving guidance into a specialist reference.
+
 ## Contribution guidelines
 
 1. Describe the concrete user problem, failure mode, or missing instruction.
@@ -57,7 +59,7 @@ more accurate, actionable, consistent, and useful to coding agents.
 6. Define the skill's scope and state what it does not own.
 7. Update both language sections in `README.md`, this contribution guide, and
    `GITHUB_METADATA.md` when the skill catalog changes.
-8. Test discovery with `npx skills add mdodeep/kurasi --list` when network and
+8. Test the local checkout with `npx skills add . --list` and the published branch with `npx skills add mdodeep/kurasi --list` when network and
    CLI access are available.
 
 ## Pull request contents
@@ -87,7 +89,7 @@ Include:
 Every repository update must include four publication fields, based on the actual diff:
 
 1. **Summary** — one concise statement of what the update changes.
-2. **Description** — the current GitHub About description for the repository; revise it only when the repository's scope or positioning changes.
+2. **Description** — the GitHub Desktop commit body describing intent, affected areas and compatibility. Keep repository About text separate in `DESCRIPTION.txt` and the metadata files.
 3. **Release Title** — a clear title for the update or release.
 4. **Release Notes** — factual Added / Changed / Fixed / Preserved details, relevant compatibility notes, and verified installation guidance.
 

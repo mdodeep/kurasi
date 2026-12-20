@@ -20,6 +20,15 @@ The objective is to make the website feel considered, relevant, and complete. Do
 not add elements merely to make the page look busier, more modern, more
 expensive, or more visually impressive.
 
+### Decide how the interface should work before selecting a template
+
+1. Identify the real action and what the visitor must see to take it. Classify screenshots by intent. Convert unwanted results into specific acceptance checks.
+2. For open briefs compare two ways to present the content. Choose based on task, evidence and responsive behavior. Build the primary interaction in context first.
+3. Consider Tailwind CSS for all web UI. Prefer it for compatible new work without a styling stack. Preserve established design systems and no-build or platform constraints. Evaluate compatible, accessible UI primitives before custom implementations. Theme them with the product's typography, density and feedback.
+4. Review a rendered section and full-page composition. Locate the task without relying on the brand name. Fix repeated silhouettes, visible prompts, unhelpful whitespace and tiny supporting content. Recheck the primary interaction on a narrow screen.
+
+Use the [stack guide](skills/kurasi-ui/references/tailwind-and-libraries.md) and [visual examples](skills/kurasi-ui/references/visual-direction.md) when the UI specialist is in scope.
+
 ## 2. Start with the product, not a template
 
 Before changing the visuals, identify:
